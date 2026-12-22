@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MONKEY.BET — Главная</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-outer: #070202;
+      --bg-base: #120405;
+      --bg-glow-red: #3d090d;
+      --surface-card: #210709;
+      --surface-card-hover: #2c0a0d;
+      --surface-btn-dark: #280c0d;
+      --surface-btn-dark-hover: #381214;
+      --surface-nav: #090303;
+      --accent-red: #b91c25;
+      --accent-red-bright: #d41f2a;
+      --accent-red-hover: #e02833;
+      --border-red: #9e1b22;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text-primary: #ffffff;
+      --text-secondary: #b8a3a5;
+      --text-muted: #8a7375;
+      --status-green: #58c94b;
+      --radius-card: 16px;
+      --radius-hero: 20px;
+      --radius-pill: 9999px;
+      --bottom-nav-h: 68px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-outer);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg-outer);
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+
+    /* Mobile-first app shell centered cleanly on wide screens */
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background:
+        radial-gradient(ellipse 95% 24% at 50% 6%, rgba(120, 14, 22, 0.42) 0%, transparent 70%),
+        radial-gradient(ellipse 100% 28% at 50% 34%, rgba(110, 12, 20, 0.34) 0%, transparent 72%),
+        radial-gradient(ellipse 95% 26% at 50% 66%, rgba(105, 11, 18, 0.32) 0%, transparent 72%),
+        linear-gradient(180deg, #160506 0%, #1d0608 26%, #140405 56%, #0f0304 82%, #0a0203 100%);
+      padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.75);
+      overflow-x: clip;
+    }
+
+    @media (min-width: 480px) {
+      .app-shell {
+        border-left: 1px solid rgba(158, 27, 34, 0.18);
+        border-right: 1px solid rgba(158, 27, 34, 0.18);
+      }
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: rgba(16, 4, 5, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      cursor: pointer;
+      user-select: none;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+
+    .brand-wordmark {
+      position: relative;
+      display: inline-flex;
+      align-items: baseline;
+      font-weight: 900;
+      font-size: 20px;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      text-transform: uppercase;
+      padding-top: 8px;
+    }
+
+    .brand-crown {
+      position: absolute;
+      top: -4px;
+      left: -2px;
+      width: 24px;
+      height: 15px;
+      transform: rotate(-14deg);
+      pointer-events: none;
+    }
+
+    .brand-monkey {
+      color: #ffffff;
+    }
+
+    .brand-dot-bet {
+      color: #e0202b;
+      font-size: 18px;
+      margin-left: 0.5px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-header {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, transform 0.12s ease, opacity 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn-header:active {
+      transform: scale(0.96);
+    }
+
+    .btn-login {
+      background: var(--surface-btn-dark);
+      border: 1px solid rgba(185, 28, 37, 0.28);
+    }
+
+    .btn-login:hover {
+      background: var(--surface-btn-dark-hover);
+    }
+
+    .btn-register {
+      background: linear-gradient(180deg, #cf1e28 0%, #a9141d 100%);
+      box-shadow: 0 2px 10px rgba(185, 28, 37, 0.3);
+    }
+
+    .btn-register:hover {
+      background: linear-gradient(180deg, #de2530 0%, #b91822 100%);
+    }
+
+    /* Main Content */
+    .main-content {
+      padding: 12px 14px 28px;
+    }
+
+    /* Views */
+    .view-panel {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Banner Carousel */
+    .hero-wrapper {
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    .hero-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9.2;
+      min-height: 196px;
+      border-radius: var(--radius-hero);
+      border: 1px solid var(--border-red);
+      background:
+        radial-gradient(ellipse 75% 70% at 70% 25%, rgba(120, 14, 22, 0.26) 0%, transparent 70%),
+        linear-gradient(180deg, rgba(38, 9, 12, 0.92) 0%, rgba(25, 6, 8, 0.96) 100%);
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .hero-card:hover {
+      border-color: #cc2530;
+    }
+
+    .hero-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      padding: 20px 20px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      position: relative;
+    }
+
+    .hero-slide::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 80% 30%, rgba(185, 28, 37, 0.12), transparent 55%);
+    }
+
+    .hero-dots-pill {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      z-index: 5;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(12, 4, 5, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: none;
+      background: #423334;
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 0.2s ease, transform 0.2s ease, width 0.2s ease;
+    }
+
+    .hero-dot.active {
+      background: #d9222d;
+      transform: scale(1.08);
+    }
+
+    /* Section Header */
+    .section {
+      margin-bottom: 24px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding: 0 2px;
+    }
+
+    .section-title-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      letter-spacing: -0.015em;
+    }
+
+    .section-title-btn:hover .chevron-icon {
+      transform: translateX(2px);
+    }
+
+    .chevron-icon {
+      width: 16px;
+      height: 16px;
+      stroke: #ffffff;
+      stroke-width: 2.6;
+      transition: transform 0.18s ease;
+    }
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .arrow-btn {
+      width: 32px;
+      height: 28px;
+      border-radius: 14px;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.18s ease, transform 0.12s ease, opacity 0.18s ease;
+      background: #3d1417;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .arrow-btn.is-active {
+      background: #a51822;
+      color: #ffffff;
+    }
+
+    .arrow-btn:hover:not(:disabled) {
+      filter: brightness(1.15);
+    }
+
+    .arrow-btn:active:not(:disabled) {
+      transform: scale(0.92);
+    }
+
+    .arrow-btn:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .btn-all-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      background: #8f141c;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 6px 14px 6px 16px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .btn-all-pill:hover {
+      background: #ae1923;
+    }
+
+    .btn-all-pill:active {
+      transform: scale(0.95);
+    }
+
+    /* Horizontal Game Carousel */
+    .cards-scroller {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 2px 2px 4px;
+      scroll-behavior: smooth;
+    }
+
+    .cards-scroller::-webkit-scrollbar {
+      display: none;
+    }
+
+    .game-item {
+      flex: 0 0 calc((100% - 20px) / 3);
+      min-width: 104px;
+      scroll-snap-align: start;
+      cursor: pointer;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 0;
+      color: inherit;
+      font-family: inherit;
+    }
+
+    .game-card {
+      width: 100%;
+      aspect-ratio: 3 / 4.2;
+      border-radius: var(--radius-card);
+      border: 1px solid var(--border-red);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(120, 14, 22, 0.16), transparent 65%),
+        linear-gradient(180deg, rgba(40, 9, 12, 0.9) 0%, rgba(28, 7, 9, 0.95) 100%);
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.18s ease, transform 0.15s ease, background-color 0.18s ease;
+    }
+
+    .game-item:hover .game-card {
+      border-color: #d92632;
+      transform: translateY(-2px);
+    }
+
+    .game-item:active .game-card {
+      transform: scale(0.97);
+    }
+
+    .players-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 7px;
+      padding-left: 2px;
+      font-size: 11.5px;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--status-green);
+      flex-shrink: 0;
+      box-shadow: 0 0 6px rgba(88, 201, 75, 0.45);
+    }
+
+    .players-count {
+      font-weight: 700;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .players-label {
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    /* Bonus Card */
+    .bonus-card {
+      width: 100%;
+      aspect-ratio: 16 / 9.2;
+      min-height: 196px;
+      border-radius: var(--radius-hero);
+      border: 1px solid var(--border-red);
+      background:
+        radial-gradient(ellipse 80% 70% at 30% 80%, rgba(120, 14, 22, 0.22) 0%, transparent 70%),
+        linear-gradient(180deg, rgba(38, 9, 12, 0.92) 0%, rgba(25, 6, 8, 0.96) 100%);
+      cursor: pointer;
+      display: block;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .bonus-card:hover {
+      border-color: #d92632;
+    }
+
+    .bonus-card:active {
+      transform: scale(0.99);
+    }
+
+    /* Secondary View Grid (for "Игры" & "Бонусы" tabs) */
+    .games-grid-view {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px 10px;
+    }
+
+    .games-grid-view .game-item {
+      flex: initial;
+      min-width: 0;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-bottom: 14px;
+      padding-bottom: 2px;
+    }
+
+    .filter-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-pill {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--surface-btn-dark);
+      border: 1px solid rgba(158, 27, 34, 0.35);
+      border-radius: var(--radius-pill);
+      padding: 7px 14px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .filter-pill.active {
+      background: #9f1821;
+      border-color: #c9202b;
+      color: #ffffff;
+    }
+
+    .account-card {
+      border-radius: var(--radius-hero);
+      border: 1px solid var(--border-red);
+      background: linear-gradient(180deg, rgba(38, 9, 12, 0.92) 0%, rgba(25, 6, 8, 0.96) 100%);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .account-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      background: #3d1215;
+      border: 1px solid var(--border-red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .account-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .account-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      line-height: 1.45;
+    }
+
+    .account-btns {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 28px;
+      padding: 0 2px;
+    }
+
+    .social-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .social-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: #87161e;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .social-btn:hover {
+      background: #b01e28;
+      transform: translateY(-1px);
+    }
+
+    .social-btn:active {
+      transform: scale(0.92);
+    }
+
+    .footer-text {
+      font-size: 11px;
+      line-height: 1.45;
+      color: #a8999a;
+      margin-bottom: 14px;
+    }
+
+    .footer-divider {
+      height: 1px;
+      background: var(--border-subtle);
+      margin: 22px 0 18px;
+    }
+
+    .footer-copyright {
+      text-align: center;
+      font-size: 11px;
+      line-height: 1.5;
+      color: #a8999a;
+      padding-bottom: 6px;
+    }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      height: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px));
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      background: rgba(9, 3, 3, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 50;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: none;
+      border: none;
+      color: #ffffff;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      padding: 6px 2px;
+      transition: color 0.16s ease, transform 0.1s ease;
+    }
+
+    .nav-item:active {
+      transform: scale(0.92);
+    }
+
+    .nav-item svg {
+      width: 24px;
+      height: 24px;
+      transition: transform 0.16s ease, color 0.16s ease;
+    }
+
+    .nav-item.active {
+      color: #d9222d;
+    }
+
+    .nav-item.active svg {
+      color: #d9222d;
+    }
+
+    /* Side Drawer Menu */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: min(300px, 82vw);
+      transform: translate(-50%, 0) translateX(-100%);
+      margin-left: -65px;
+      z-index: 90;
+      background: linear-gradient(180deg, #1a0507 0%, #0d0304 100%);
+      border-right: 1px solid rgba(158, 27, 34, 0.45);
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+
+    @media (max-width: 480px) {
+      .drawer {
+        left: 0;
+        margin-left: 0;
+        transform: translateX(-100%);
+      }
+      .drawer.open {
+        transform: translateX(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+    }
+
+    @media (min-width: 481px) {
+      .drawer {
+        left: calc(50% - 215px);
+        margin-left: 0;
+        transform: translateX(-20px);
+      }
+      .drawer.open {
+        transform: translateX(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .icon-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .drawer-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid transparent;
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .drawer-link:hover, .drawer-link.active {
+      background: rgba(158, 27, 34, 0.22);
+      border-color: rgba(158, 27, 34, 0.45);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(5px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 360px;
+      border-radius: 20px;
+      border: 1px solid var(--border-red);
+      background: linear-gradient(180deg, #21070a 0%, #120405 100%);
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      transform: scale(0.95);
+      transition: transform 0.2s ease;
+    }
+
+    .modal-backdrop.open .modal-box {
+      transform: scale(1);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(158, 27, 34, 0.45);
+      background: #0e0304;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.16s ease;
+    }
+
+    .form-input:focus {
+      border-color: #e0202b;
+    }
+
+    .btn-submit {
+      width: 100%;
+      margin-top: 6px;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(180deg, #cf1e28 0%, #a9141d 100%);
+      cursor: pointer;
+    }
+
+    .btn-submit:hover {
+      background: linear-gradient(180deg, #de2530 0%, #b91822 100%);
+    }
+
+    .modal-hint {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: #e02b36;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--bottom-nav-h) + 14px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%) translateY(14px);
+      z-index: 120;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(185, 28, 37, 0.55);
+      background: rgba(24, 6, 8, 0.95);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="header">
+      <button type="button" class="brand-logo" id="logoBtn" aria-label="MONKEY.BET Главная">
+        <span class="brand-wordmark">
+          <svg class="brand-crown" viewBox="0 0 28 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M2 14L4 5L9.5 9.5L14 2L18.5 9.5L24 5L26 14H2Z" stroke="#e0202b" stroke-width="2" stroke-linejoin="round" fill="none"/>
+            <circle cx="4" cy="4.5" r="1.4" fill="#e0202b"/>
+            <circle cx="14" cy="1.8" r="1.5" fill="#e0202b"/>
+            <circle cx="24" cy="4.5" r="1.4" fill="#e0202b"/>
+          </svg>
+          <span class="brand-monkey">MONKEY</span><span class="brand-dot-bet">.BET</span>
+        </span>
+      </button>
+
+      <div class="header-actions" id="headerAuthArea">
+        <button type="button" class="btn-header btn-login" id="openLoginBtn">Войти</button>
+        <button type="button" class="btn-header btn-register" id="openRegisterBtn">Регистрация</button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- HOME VIEW (Exact Match to Screenshot) -->
+      <section class="view-panel active" id="view-home" aria-label="Главная страница">
+        <!-- Hero Banner -->
+        <div class="hero-wrapper">
+          <div class="hero-card" id="heroCard" role="region" aria-label="Баннеры">
+            <div class="hero-track" id="heroTrack">
+              <div class="hero-slide" data-slide="0"></div>
+              <div class="hero-slide" data-slide="1"></div>
+              <div class="hero-slide" data-slide="2"></div>
+            </div>
+            <div class="hero-dots-pill" role="tablist" aria-label="Переключение слайдов">
+              <button type="button" class="hero-dot active" data-index="0" aria-label="Слайд 1"></button>
+              <button type="button" class="hero-dot" data-index="1" aria-label="Слайд 2"></button>
+              <button type="button" class="hero-dot" data-index="2" aria-label="Слайд 3"></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Popular Games Section -->
+        <section class="section" id="section-popular">
+          <div class="section-header">
+            <button type="button" class="section-title-btn" data-nav="games" data-filter="popular">
+              <span>Популярные</span>
+              <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18l6-6-6-6"/>
+              </svg>
+            </button>
+            <div class="carousel-controls">
+              <button type="button" class="arrow-btn" id="popPrev" aria-label="Назад">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <button type="button" class="arrow-btn is-active" id="popNext" aria-label="Вперёд">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="cards-scroller" id="popularScroller"></div>
+        </section>
+
+        <!-- All Games Section -->
+        <section class="section" id="section-all-games">
+          <div class="section-header">
+            <button type="button" class="section-title-btn" data-nav="games" data-filter="all">
+              <span>Все игры</span>
+              <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18l6-6-6-6"/>
+              </svg>
+            </button>
+            <div class="carousel-controls">
+              <button type="button" class="arrow-btn" id="allPrev" aria-label="Назад">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <button type="button" class="arrow-btn is-active" id="allNext" aria-label="Вперёд">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="cards-scroller" id="allGamesScroller"></div>
+        </section>
+
+        <!-- Bonuses Section -->
+        <section class="section" id="section-bonuses">
+          <div class="section-header">
+            <button type="button" class="section-title-btn" data-nav="bonuses">
+              <span>Бонусы</span>
+            </button>
+            <button type="button" class="btn-all-pill" data-nav="bonuses">
+              <span>Все</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+
+          <button type="button" class="bonus-card" data-nav="bonuses" aria-label="Открыть раздел бонусов"></button>
+        </section>
+      </section>
+
+      <!-- BONUSES VIEW -->
+      <section class="view-panel" id="view-bonuses" aria-label="Бонусы">
+        <div class="section-header">
+          <h1 style="font-size:20px;font-weight:700;">Бонусы</h1>
+          <button type="button" class="btn-all-pill" data-nav="home">Главная</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="bonus-card" style="min-height:170px;" role="button" tabindex="0" data-bonus="Приветственный пакет"></div>
+          <div class="bonus-card" style="min-height:170px;" role="button" tabindex="0" data-bonus="Кешбэк недели"></div>
+          <div class="bonus-card" style="min-height:170px;" role="button" tabindex="0" data-bonus="Промо-акция"></div>
+        </div>
+      </section>
+
+      <!-- GAMES VIEW -->
+      <section class="view-panel" id="view-games" aria-label="Игры">
+        <div class="section-header">
+          <h1 style="font-size:20px;font-weight:700;">Игры</h1>
+          <button type="button" class="btn-all-pill" data-nav="home">Главная</button>
+        </div>
+        <div class="filter-pills" id="gameFilters">
+          <button type="button" class="filter-pill active" data-filter="all">Все игры</button>
+          <button type="button" class="filter-pill" data-filter="popular">Популярные</button>
+          <button type="button" class="filter-pill" data-filter="new">Новые</button>
+          <button type="button" class="filter-pill" data-filter="mini">Мини-игры</button>
+        </div>
+        <div class="games-grid-view" id="gamesGridFull"></div>
+      </section>
+
+      <!-- ACCOUNT VIEW -->
+      <section class="view-panel" id="view-account" aria-label="Аккаунт">
+        <div class="section-header">
+          <h1 style="font-size:20px;font-weight:700;">Аккаунт</h1>
+          <button type="button" class="btn-all-pill" data-nav="home">Главная</button>
+        </div>
+        <div class="account-card" id="accountCard">
+          <div class="account-avatar">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" color="#ffffff"><path d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg>
+          </div>
+          <div class="account-title" id="accountTitle">Вы не авторизованы</div>
+          <p class="account-sub" id="accountSub">Войдите или создайте аккаунт, чтобы сохранять прогресс и получать доступ к бонусам.</p>
+          <div class="account-btns" id="accountBtns">
+            <button type="button" class="btn-header btn-login" id="acctLoginBtn">Войти</button>
+            <button type="button" class="btn-header btn-register" id="acctRegBtn">Регистрация</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer (shared across views) -->
+      <footer class="footer">
+        <div class="social-row">
+          <button type="button" class="social-btn" data-contact="Telegram" aria-label="Telegram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21.8 4.4 18.6 19.6c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.3-.1-.5-.6-.2L6 13.3 1.2 11.8c-1-.3-1-1 .2-1.5L20.4 3c.9-.3 1.6.2 1.4 1.4Z"/></svg>
+          </button>
+          <button type="button" class="social-btn" data-contact="WhatsApp" aria-label="WhatsApp">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M9.5 9.5c.3 1.5 1.8 3.2 3.5 4l1.2-1c.3-.2.7-.2 1 0l1.3.8c.3.2.4.6.2.9-.5.9-1.5 1.4-2.5 1.2-2.6-.5-5.6-3.4-6.1-6.1-.2-1 .3-2 1.2-2.5.3-.2.7-.1.9.2l.8 1.3c.2.3.2.7 0 1l-1.5.2z" fill="currentColor" stroke="none"/></svg>
+          </button>
+          <button type="button" class="social-btn" data-contact="Поддержка" aria-label="Поддержка">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="13" width="4" height="6" rx="1.5" fill="currentColor"/><rect x="17" y="13" width="4" height="6" rx="1.5" fill="currentColor"/><path d="M19 19a4 4 0 0 1-4 2h-2"/></svg>
+          </button>
+        </div>
+
+        <p class="footer-text">
+          © 2027 MONKEY.BET - игровая платформа, объединяющая коллекцию мини-игр и развлекательных возможностей. Мы стремимся обеспечить удобный и комфортный пользовательский опыт для каждого посетителя.
+        </p>
+        <p class="footer-text">
+          Продолжая пользоваться сайтом, вы соглашаетесь с нашими Условиями использования и Политикой конфиденциальности. Для корректной работы платформы могут использоваться файлы cookie.
+        </p>
+
+        <div class="footer-divider"></div>
+
+        <div class="footer-copyright">
+          <div>© MONKEY.BET · Все права защищены</div>
+          <div>2027</div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Bottom Fixed Navigation -->
+    <nav class="bottom-nav" aria-label="Основная навигация">
+      <button type="button" class="nav-item" id="navMenuBtn" aria-label="Меню">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <line x1="4" y1="6" x2="20" y2="6"/>
+          <line x1="4" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="18" x2="20" y2="18"/>
+        </svg>
+        <span>Меню</span>
+      </button>
+
+      <button type="button" class="nav-item active" data-nav="home" aria-label="Главная">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12.7 2.8a1 1 0 0 0-1.4 0l-8.5 8A1 1 0 0 0 3.5 12.5H5V20a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-4h2v4a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-7.5h1.5a1 1 0 0 0 .7-1.7l-8.5-8Z"/>
+        </svg>
+        <span>Главная</span>
+      </button>
+
+      <button type="button" class="nav-item" data-nav="bonuses" aria-label="Бонусы">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M20 7h-2.18A3 3 0 0 0 12 5.26 3 3 0 0 0 6.18 7H4a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8h1a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1ZM15 5a1 1 0 0 1 1 1c0 .55-.45 1-1 1h-2V6a1 1 0 0 1 1-1ZM9 5a1 1 0 0 1 1 1v1H8a1 1 0 0 1-1-1 1 1 0 0 1 1-1Zm2 14H7v-7h4v7Zm6 0h-4v-7h4v7Zm2-9H5V9h14v1Z"/>
+        </svg>
+        <span>Бонусы</span>
+      </button>
+
+      <button type="button" class="nav-item" data-nav="games" aria-label="Игры">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2a4 4 0 0 0-2.6.96l1.3 1.52a2 2 0 0 1 2.6 0l1.3-1.52A4 4 0 0 0 12 2Zm0 3a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm-5 5C4.24 10 2 12.24 2 15v2.5A2.5 2.5 0 0 0 4.5 20c1.02 0 1.98-.52 2.53-1.39L8.5 16h7l1.47 2.61A2.98 2.98 0 0 0 19.5 20a2.5 2.5 0 0 0 2.5-2.5V15c0-2.76-2.24-5-5-5H7Zm1 4H7v1H5.5v-1H4.5v-1H5.5v-1H7v1h1v1Zm8.5-1.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2Zm2.5 1.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/>
+        </svg>
+        <span>Игры</span>
+      </button>
+
+      <button type="button" class="nav-item" data-nav="account" aria-label="Аккаунт">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/>
+        </svg>
+        <span>Аккаунт</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Side Menu Drawer -->
+  <div class="overlay" id="drawerOverlay"></div>
+  <aside class="drawer" id="menuDrawer" aria-label="Боковое меню">
+    <div class="drawer-header">
+      <span class="brand-wordmark" style="font-size:18px;padding-top:6px;">
+        <svg class="brand-crown" style="width:20px;height:13px;top:-4px;" viewBox="0 0 28 18" fill="none">
+          <path d="M2 14L4 5L9.5 9.5L14 2L18.5 9.5L24 5L26 14H2Z" stroke="#e0202b" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="4" cy="4.5" r="1.4" fill="#e0202b"/>
+          <circle cx="14" cy="1.8" r="1.5" fill="#e0202b"/>
+          <circle cx="24" cy="4.5" r="1.4" fill="#e0202b"/>
+        </svg>
+        <span class="brand-monkey">MONKEY</span><span class="brand-dot-bet" style="font-size:16px;">.BET</span>
+      </span>
+      <button type="button" class="icon-close" id="closeDrawerBtn" aria-label="Закрыть меню">×</button>
+    </div>
+    <div class="drawer-links">
+      <button type="button" class="drawer-link active" data-nav="home">Главная</button>
+      <button type="button" class="drawer-link" data-nav="games" data-filter="popular">Популярные</button>
+      <button type="button" class="drawer-link" data-nav="games" data-filter="all">Все игры</button>
+      <button type="button" class="drawer-link" data-nav="bonuses">Бонусы</button>
+      <button type="button" class="drawer-link" data-nav="account">Аккаунт</button>
+    </div>
+  </aside>
+
+  <!-- Auth Modal -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 class="modal-title" id="authModalTitle">Войти</h2>
+        <button type="button" class="icon-close" id="closeAuthModal" aria-label="Закрыть">×</button>
+      </div>
+      <form id="authForm">
+        <div class="form-group">
+          <label class="form-label" for="authEmail">Email или логин</label>
+          <input class="form-input" id="authEmail" type="text" placeholder="player@monkey.bet" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="authPassword">Пароль</label>
+          <input class="form-input" id="authPassword" type="password" placeholder="••••••••" minlength="4" required />
+        </div>
+        <button type="submit" class="btn-submit" id="authSubmitBtn">Войти</button>
+      </form>
+      <div class="modal-hint" id="authSwitchText">
+        Нет аккаунта? <button type="button" class="link-btn" id="switchAuthMode">Регистрация</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const POPULAR_GAMES = [
+      { id: 'p1', players: '2 228', category: 'popular' },
+      { id: 'p2', players: '2 228', category: 'popular' },
+      { id: 'p3', players: '2 228', category: 'popular' },
+      { id: 'p4', players: '2 228', category: 'popular' },
+      { id: 'p5', players: '2 228', category: 'popular' },
+      { id: 'p6', players: '2 228', category: 'popular' }
+    ];
+
+    const ALL_GAMES = [
+      { id: 'g1', players: '2 228', category: 'mini' },
+      { id: 'g2', players: '2 228', category: 'new' },
+      { id: 'g3', players: '2 228', category: 'mini' },
+      { id: 'g4', players: '2 228', category: 'popular' },
+      { id: 'g5', players: '2 228', category: 'new' },
+      { id: 'g6', players: '2 228', category: 'mini' }
+    ];
+
+    const state = {
+      view: 'home',
+      heroIndex: 0,
+      filter: 'all',
+      authMode: 'login',
+      user: null
+    };
+
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('show');
+      }, 2200);
+    }
+
+    function createGameCardMarkup(game) {
+      return `
+        <button type="button" class="game-item" data-game-id="${game.id}" aria-label="Карточка игры (${game.players} играют)">
+          <div class="game-card"></div>
+          <div class="players-row">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="players-count">${game.players}</span>
+            <span class="players-label">играют</span>
+          </div>
+        </button>
+      `;
+    }
+
+    function renderCarousels() {
+      const popScroller = document.getElementById('popularScroller');
+      const allScroller = document.getElementById('allGamesScroller');
+      popScroller.innerHTML = POPULAR_GAMES.map(createGameCardMarkup).join('');
+      allScroller.innerHTML = ALL_GAMES.map(createGameCardMarkup).join('');
+      updateArrowStates(popScroller, document.getElementById('popPrev'), document.getElementById('popNext'));
+      updateArrowStates(allScroller, document.getElementById('allPrev'), document.getElementById('allNext'));
+    }
+
+    function renderFullGames() {
+      const grid = document.getElementById('gamesGridFull');
+      const combined = [...POPULAR_GAMES, ...ALL_GAMES];
+      const filtered = state.filter === 'all'
+        ? combined
+        : combined.filter(g => g.category === state.filter);
+      grid.innerHTML = filtered.map(createGameCardMarkup).join('');
+
+      document.querySelectorAll('#gameFilters .filter-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === state.filter);
+      });
+    }
+
+    function updateArrowStates(scroller, prevBtn, nextBtn) {
+      const maxScroll = Math.max(0, scroller.scrollWidth - scroller.clientWidth - 2);
+      const atStart = scroller.scrollLeft <= 2;
+      const atEnd = scroller.scrollLeft >= maxScroll;
+      prevBtn.disabled = atStart;
+      nextBtn.disabled = atEnd;
+      prevBtn.classList.toggle('is-active', !atStart);
+      nextBtn.classList.toggle('is-active', !atEnd);
+    }
+
+    function bindCarousel(scrollerId, prevId, nextId) {
+      const scroller = document.getElementById(scrollerId);
+      const prevBtn = document.getElementById(prevId);
+      const nextBtn = document.getElementById(nextId);
+
+      const getStep = () => Math.max(120, Math.round(scroller.clientWidth * 0.68));
+
+      prevBtn.addEventListener('click', () => {
+        scroller.scrollBy({ left: -getStep(), behavior: 'smooth' });
+      });
+      nextBtn.addEventListener('click', () => {
+        scroller.scrollBy({ left: getStep(), behavior: 'smooth' });
+      });
+      scroller.addEventListener('scroll', () => {
+        updateArrowStates(scroller, prevBtn, nextBtn);
+      }, { passive: true });
+      window.addEventListener('resize', () => {
+        updateArrowStates(scroller, prevBtn, nextBtn);
+      });
+    }
+
+    // Hero Carousel
+    function setHeroSlide(index) {
+      const total = 3;
+      state.heroIndex = ((index % total) + total) % total;
+      const track = document.getElementById('heroTrack');
+      track.style.transform = `translateX(-${state.heroIndex * 100}%)`;
+      document.querySelectorAll('.hero-dot').forEach((dot, i) => {
+        dot.classList.toggle('active', i === state.heroIndex);
+      });
+    }
+
+    document.querySelectorAll('.hero-dot').forEach(dot => {
+      dot.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setHeroSlide(Number(dot.dataset.index));
+      });
+    });
+
+    const heroCard = document.getElementById('heroCard');
+    let touchStartX = 0;
+    heroCard.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    heroCard.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 36) {
+        setHeroSlide(state.heroIndex + (diff < 0 ? 1 : -1));
+      }
+    }, { passive: true });
+    heroCard.addEventListener('click', () => {
+      setHeroSlide(state.heroIndex + 1);
+    });
+
+    // Navigation & Views
+    function navigateTo(view, filter = null) {
+      state.view = view;
+      if (filter) state.filter = filter;
+
+      document.querySelectorAll('.view-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === `view-${view}`);
+      });
+
+      document.querySelectorAll('.bottom-nav .nav-item[data-nav]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nav === view);
+      });
+
+      document.querySelectorAll('.drawer-link[data-nav]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nav === view && (!btn.dataset.filter || btn.dataset.filter === state.filter));
+      });
+
+      if (view === 'games') {
+        renderFullGames();
+      }
+      if (view === 'account') {
+        renderAccountState();
+      }
+
+      closeDrawer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.addEventListener('click', (e) => {
+      const navTrigger = e.target.closest('[data-nav]');
+      if (navTrigger) {
+        navigateTo(navTrigger.dataset.nav, navTrigger.dataset.filter || null);
+        return;
+      }
+
+      const gameBtn = e.target.closest('.game-item');
+      if (gameBtn) {
+        showToast('Карточка игры готова — подключим игру на следующем шаге');
+        return;
+      }
+
+      const bonusBtn = e.target.closest('[data-bonus]');
+      if (bonusBtn) {
+        showToast(`Раздел: ${bonusBtn.dataset.bonus}`);
+        return;
+      }
+
+      const contactBtn = e.target.closest('[data-contact]');
+      if (contactBtn) {
+        showToast(`${contactBtn.dataset.contact} — скоро подключим ссылку`);
+      }
+    });
+
+    document.getElementById('logoBtn').addEventListener('click', () => navigateTo('home'));
+
+    // Filter pills in Games View
+    document.getElementById('gameFilters').addEventListener('click', (e) => {
+      const pill = e.target.closest('.filter-pill');
+      if (!pill) return;
+      state.filter = pill.dataset.filter;
+      renderFullGames();
+    });
+
+    // Side Drawer
+    const menuDrawer = document.getElementById('menuDrawer');
+    const drawerOverlay = document.getElementById('drawerOverlay');
+
+    function openDrawer() {
+      menuDrawer.classList.add('open');
+      drawerOverlay.classList.add('open');
+    }
+
+    function closeDrawer() {
+      menuDrawer.classList.remove('open');
+      drawerOverlay.classList.remove('open');
+    }
+
+    document.getElementById('navMenuBtn').addEventListener('click', openDrawer);
+    document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+    drawerOverlay.addEventListener('click', closeDrawer);
+
+    // Auth Modal
+    const authModal = document.getElementById('authModal');
+    const authModalTitle = document.getElementById('authModalTitle');
+    const authSubmitBtn = document.getElementById('authSubmitBtn');
+    const authSwitchText = document.getElementById('authSwitchText');
+    const authForm = document.getElementById('authForm');
+
+    function openAuthModal(mode) {
+      state.authMode = mode;
+      const isLogin = mode === 'login';
+      authModalTitle.textContent = isLogin ? 'Войти' : 'Регистрация';
+      authSubmitBtn.textContent = isLogin ? 'Войти' : 'Создать аккаунт';
+      authSwitchText.innerHTML = isLogin
+        ? 'Нет аккаунта? <button type="button" class="link-btn" id="switchAuthMode">Регистрация</button>'
+        : 'Уже есть аккаунт? <button type="button" class="link-btn" id="switchAuthMode">Войти</button>';
+      document.getElementById('switchAuthMode').addEventListener('click', () => {
+        openAuthModal(isLogin ? 'register' : 'login');
+      });
+      authModal.classList.add('open');
+    }
+
+    function closeAuthModal() {
+      authModal.classList.remove('open');
+    }
+
+    function renderAccountState() {
+      const headerArea = document.getElementById('headerAuthArea');
+      const acctTitle = document.getElementById('accountTitle');
+      const acctSub = document.getElementById('accountSub');
+      const acctBtns = document.getElementById('accountBtns');
+
+      if (state.user) {
+        headerArea.innerHTML = `
+          <button type="button" class="btn-header btn-login" id="headerProfileBtn">${state.user}</button>
+        `;
+        document.getElementById('headerProfileBtn').addEventListener('click', () => navigateTo('account'));
+        acctTitle.textContent = state.user;
+        acctSub.textContent = 'Демо-сессия активна. Профиль готов к подключению бэкенда.';
+        acctBtns.innerHTML = `<button type="button" class="btn-header btn-login" id="logoutBtn">Выйти</button>`;
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+          state.user = null;
+          renderAccountState();
+          showToast('Вы вышли из аккаунта');
+        });
+      } else {
+        headerArea.innerHTML = `
+          <button type="button" class="btn-header btn-login" id="openLoginBtn">Войти</button>
+          <button type="button" class="btn-header btn-register" id="openRegisterBtn">Регистрация</button>
+        `;
+        document.getElementById('openLoginBtn').addEventListener('click', () => openAuthModal('login'));
+        document.getElementById('openRegisterBtn').addEventListener('click', () => openAuthModal('register'));
+        acctTitle.textContent = 'Вы не авторизованы';
+        acctSub.textContent = 'Войдите или создайте аккаунт, чтобы сохранять прогресс и получать доступ к бонусам.';
+        acctBtns.innerHTML = `
+          <button type="button" class="btn-header btn-login" id="acctLoginBtn">Войти</button>
+          <button type="button" class="btn-header btn-register" id="acctRegBtn">Регистрация</button>
+        `;
+        document.getElementById('acctLoginBtn').addEventListener('click', () => openAuthModal('login'));
+        document.getElementById('acctRegBtn').addEventListener('click', () => openAuthModal('register'));
+      }
+    }
+
+    document.getElementById('closeAuthModal').addEventListener('click', closeAuthModal);
+    authModal.addEventListener('click', (e) => {
+      if (e.target === authModal) closeAuthModal();
+    });
+
+    authForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const rawName = document.getElementById('authEmail').value.trim();
+      if (!rawName) return;
+      state.user = rawName.split('@')[0].slice(0, 14);
+      closeAuthModal();
+      authForm.reset();
+      renderAccountState();
+      showToast(state.authMode === 'login' ? `Добро пожаловать, ${state.user}` : 'Аккаунт создан (демо)');
+    });
+
+    // Init
+    renderCarousels();
+    renderAccountState();
+    bindCarousel('popularScroller', 'popPrev', 'popNext');
+    bindCarousel('allGamesScroller', 'allPrev', 'allNext');
+  </script>
+</body>
+</html>
