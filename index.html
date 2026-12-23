@@ -2100,22 +2100,97 @@
       }
     };
 
+    const COUNTRY_TO_LANG = {
+      // Ukrainian
+      UA: 'uk',
+      // Russian-speaking CIS
+      RU: 'ru', BY: 'ru', KZ: 'ru', KG: 'ru', TJ: 'ru', UZ: 'ru', AM: 'ru', AZ: 'ru', MD: 'ru',
+      // Spanish-speaking
+      ES: 'es', MX: 'es', AR: 'es', CO: 'es', CL: 'es', PE: 'es', VE: 'es', EC: 'es',
+      GT: 'es', CU: 'es', BO: 'es', DO: 'es', HN: 'es', PY: 'es', SV: 'es', NI: 'es',
+      CR: 'es', PA: 'es', UY: 'es', PR: 'es', GQ: 'es',
+      // French-speaking
+      FR: 'fr', MC: 'fr', SN: 'fr', CI: 'fr', CM: 'fr', CD: 'fr', MG: 'fr', ML: 'fr',
+      NE: 'fr', BF: 'fr', TD: 'fr', GN: 'fr', RW: 'fr', BI: 'fr', BJ: 'fr', TG: 'fr',
+      CF: 'fr', CG: 'fr', GA: 'fr', DJ: 'fr', KM: 'fr', HT: 'fr'
+    };
+
+    function getBrowserLang() {
+      const langs = (navigator.languages && navigator.languages.length)
+        ? navigator.languages
+        : [navigator.language || 'en'];
+      for (const raw of langs) {
+        const code = String(raw).toLowerCase().slice(0, 2);
+        if (I18N[code]) return code;
+      }
+      return 'en';
+    }
+
+    let hasManualLang = false;
     try {
       const savedLang = localStorage.getItem('monkey_lang');
-      if (savedLang && I18N[savedLang]) state.lang = savedLang;
-      else state.lang = 'ru';
+      if (savedLang && I18N[savedLang]) {
+        state.lang = savedLang;
+        hasManualLang = true;
+      } else {
+        state.lang = getBrowserLang();
+      }
     } catch (e) {
-      state.lang = 'ru';
+      state.lang = getBrowserLang();
+    }
+
+    async function fetchJsonWithTimeout(url, timeoutMs = 3500) {
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+      try {
+        const res = await fetch(url, controller ? { signal: controller.signal } : undefined);
+        if (!res.ok) return null;
+        return await res.json();
+      } catch (e) {
+        return null;
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    }
+
+    async function detectLanguageByCountry() {
+      if (hasManualLang) return;
+      try {
+        const cachedAuto = sessionStorage.getItem('monkey_auto_lang');
+        if (cachedAuto && I18N[cachedAuto]) {
+          if (cachedAuto !== state.lang) applyLanguage(cachedAuto, false);
+          return;
+        }
+      } catch (e) {}
+
+      let country = '';
+      const d1 = await fetchJsonWithTimeout('https://api.country.is/');
+      if (d1 && d1.country) {
+        country = String(d1.country).toUpperCase();
+      } else {
+        const d2 = await fetchJsonWithTimeout('https://ipapi.co/json/');
+        if (d2 && d2.country_code) country = String(d2.country_code).toUpperCase();
+      }
+
+      if (!country || hasManualLang) return;
+      const mapped = COUNTRY_TO_LANG[country] || getBrowserLang() || 'en';
+      try { sessionStorage.setItem('monkey_auto_lang', mapped); } catch (e) {}
+      if (mapped !== state.lang) {
+        applyLanguage(mapped, false);
+      }
     }
 
     function t(key) {
       return (I18N[state.lang] && I18N[state.lang][key]) || I18N.ru[key] || key;
     }
 
-    function applyLanguage(lang) {
+    function applyLanguage(lang, isManual = true) {
       if (!I18N[lang]) return;
       state.lang = lang;
-      try { localStorage.setItem('monkey_lang', lang); } catch (e) {}
+      if (isManual) {
+        hasManualLang = true;
+        try { localStorage.setItem('monkey_lang', lang); } catch (e) {}
+      }
 
       document.documentElement.lang = lang;
       document.title = t('title');
@@ -2368,8 +2443,9 @@
       }
     });
 
-    // Apply initial language
-    applyLanguage(state.lang);
+    // Apply initial language (browser fallback / saved manual choice), then auto-detect country by IP
+    applyLanguage(state.lang, false);
+    detectLanguageByCountry();
   </script>
 </body>
 </html>
