@@ -1110,22 +1110,30 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function formatPlayers(num) {
+      return String(num).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    }
+
     const POPULAR_GAMES = [
-      { id: 'p1', players: '2 228', category: 'popular' },
-      { id: 'p2', players: '2 228', category: 'popular' },
-      { id: 'p3', players: '2 228', category: 'popular' },
-      { id: 'p4', players: '2 228', category: 'popular' },
-      { id: 'p5', players: '2 228', category: 'popular' },
-      { id: 'p6', players: '2 228', category: 'popular' }
+      { id: 'p1', players: formatPlayers(randInt(500, 1700)), category: 'popular' },
+      { id: 'p2', players: formatPlayers(randInt(500, 1700)), category: 'popular' },
+      { id: 'p3', players: formatPlayers(randInt(500, 1700)), category: 'popular' },
+      { id: 'p4', players: formatPlayers(randInt(70, 500)), category: 'popular' },
+      { id: 'p5', players: formatPlayers(randInt(70, 500)), category: 'popular' },
+      { id: 'p6', players: formatPlayers(randInt(70, 500)), category: 'popular' }
     ];
 
     const ALL_GAMES = [
-      { id: 'g1', players: '2 228', category: 'mini' },
-      { id: 'g2', players: '2 228', category: 'new' },
-      { id: 'g3', players: '2 228', category: 'mini' },
-      { id: 'g4', players: '2 228', category: 'popular' },
-      { id: 'g5', players: '2 228', category: 'new' },
-      { id: 'g6', players: '2 228', category: 'mini' }
+      { id: 'g1', players: formatPlayers(randInt(70, 500)), category: 'mini' },
+      { id: 'g2', players: formatPlayers(randInt(70, 500)), category: 'new' },
+      { id: 'g3', players: formatPlayers(randInt(70, 500)), category: 'mini' },
+      { id: 'g4', players: formatPlayers(randInt(70, 500)), category: 'popular' },
+      { id: 'g5', players: formatPlayers(randInt(70, 500)), category: 'new' },
+      { id: 'g6', players: formatPlayers(randInt(70, 500)), category: 'mini' }
     ];
 
     const state = {
