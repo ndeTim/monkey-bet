@@ -53,7 +53,6 @@
       overflow-x: hidden;
     }
 
-    /* Mobile-first app shell centered cleanly on wide screens */
     .app-shell {
       position: relative;
       width: 100%;
@@ -125,15 +124,8 @@
       pointer-events: none;
     }
 
-    .brand-monkey {
-      color: #ffffff;
-    }
-
-    .brand-dot-bet {
-      color: #e0202b;
-      font-size: 18px;
-      margin-left: 0.5px;
-    }
+    .brand-monkey { color: #ffffff; }
+    .brand-dot-bet { color: #e0202b; font-size: 18px; margin-left: 0.5px; }
 
     .header-actions {
       display: flex;
@@ -151,22 +143,18 @@
       border-radius: 10px;
       padding: 10px 16px;
       cursor: pointer;
-      transition: background-color 0.18s ease, transform 0.12s ease, opacity 0.18s ease;
+      transition: background-color 0.18s ease, transform 0.12s ease;
       white-space: nowrap;
     }
 
-    .btn-header:active {
-      transform: scale(0.96);
-    }
+    .btn-header:active { transform: scale(0.96); }
 
     .btn-login {
       background: var(--surface-btn-dark);
       border: 1px solid rgba(185, 28, 37, 0.28);
     }
 
-    .btn-login:hover {
-      background: var(--surface-btn-dark-hover);
-    }
+    .btn-login:hover { background: var(--surface-btn-dark-hover); }
 
     .btn-register {
       background: linear-gradient(180deg, #cf1e28 0%, #a9141d 100%);
@@ -182,15 +170,8 @@
       padding: 12px 14px 28px;
     }
 
-    /* Views */
-    .view-panel {
-      display: none;
-      animation: fadeIn 0.22s ease;
-    }
-
-    .view-panel.active {
-      display: block;
-    }
+    .view-panel { display: none; animation: fadeIn 0.22s ease; }
+    .view-panel.active { display: block; }
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
@@ -207,82 +188,153 @@
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9.2;
-      min-height: 196px;
+      min-height: 204px;
       border-radius: var(--radius-hero);
       border: 1px solid var(--border-red);
-      background:
-        radial-gradient(ellipse 75% 70% at 70% 25%, rgba(120, 14, 22, 0.26) 0%, transparent 70%),
-        linear-gradient(180deg, rgba(38, 9, 12, 0.92) 0%, rgba(25, 6, 8, 0.96) 100%);
+      background: #1a0507;
       overflow: hidden;
       cursor: pointer;
-      transition: border-color 0.2s ease, transform 0.15s ease;
+      transition: border-color 0.2s ease;
     }
 
-    .hero-card:hover {
-      border-color: #cc2530;
-    }
+    .hero-card:hover { border-color: #cc2530; }
 
     .hero-track {
       display: flex;
       width: 100%;
       height: 100%;
-      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .hero-slide {
       flex: 0 0 100%;
       width: 100%;
       height: 100%;
-      padding: 20px 20px 44px;
+      padding: 18px 18px 46px;
       display: flex;
       flex-direction: column;
-      justify-content: flex-end;
+      justify-content: flex-start;
       position: relative;
+      background-color: #1b0608;
+      background-position: right center;
+      background-size: cover;
+      background-repeat: no-repeat;
     }
 
-    .hero-slide::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: radial-gradient(circle at 80% 30%, rgba(185, 28, 37, 0.12), transparent 55%);
+    .hero-slide-1 {
+      background-image:
+        linear-gradient(90deg, rgba(16, 4, 5, 0.94) 0%, rgba(16, 4, 5, 0.62) 48%, rgba(16, 4, 5, 0.08) 100%),
+        url('banner1.jpg'),
+        radial-gradient(circle at 80% 40%, #5c1018 0%, #160406 70%);
     }
+
+    .hero-slide-2 {
+      background-image:
+        linear-gradient(90deg, rgba(16, 4, 5, 0.95) 0%, rgba(16, 4, 5, 0.68) 50%, rgba(16, 4, 5, 0.08) 100%),
+        url('banner2.jpg'),
+        radial-gradient(circle at 78% 45%, #6a2114 0%, #160406 70%);
+    }
+
+    .hero-slide-3 {
+      background-image:
+        linear-gradient(90deg, rgba(16, 4, 5, 0.95) 0%, rgba(16, 4, 5, 0.62) 48%, rgba(16, 4, 5, 0.06) 100%),
+        url('banner3.jpg'),
+        radial-gradient(circle at 80% 40%, #5e1017 0%, #160406 70%);
+    }
+
+    .hero-badge {
+      align-self: flex-start;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #f6c7ca;
+      background: rgba(185, 28, 37, 0.36);
+      border: 1px solid rgba(224, 32, 43, 0.45);
+      border-radius: 999px;
+      padding: 3px 8px;
+      margin-bottom: 6px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-title {
+      position: relative;
+      z-index: 2;
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1.03;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.72);
+      max-width: 62%;
+    }
+
+    .hero-sub {
+      position: relative;
+      z-index: 2;
+      font-size: 11.5px;
+      font-weight: 500;
+      line-height: 1.25;
+      color: #e4d2d4;
+      margin: 5px 0 11px;
+      max-width: 58%;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.75);
+    }
+
+    .hero-cta {
+      position: relative;
+      z-index: 3;
+      align-self: flex-start;
+      padding: 7px 15px;
+      border: none;
+      border-radius: 9px;
+      background: #ffffff;
+      color: #140405;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.38);
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+
+    .hero-cta:active { transform: scale(0.95); }
 
     .hero-dots-pill {
       position: absolute;
       left: 16px;
-      bottom: 16px;
+      bottom: 12px;
       z-index: 5;
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 6px 10px;
+      padding: 5px 10px;
       border-radius: var(--radius-pill);
-      background: rgba(12, 4, 5, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(12, 4, 5, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       backdrop-filter: blur(6px);
     }
 
     .hero-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       border: none;
-      background: #423334;
+      background: #554244;
       cursor: pointer;
       padding: 0;
-      transition: background-color 0.2s ease, transform 0.2s ease, width 0.2s ease;
+      transition: background-color 0.2s ease, transform 0.2s ease;
     }
 
     .hero-dot.active {
-      background: #d9222d;
-      transform: scale(1.08);
+      background: #e0202b;
+      transform: scale(1.15);
     }
 
     /* Section Header */
-    .section {
-      margin-bottom: 24px;
-    }
+    .section { margin-bottom: 24px; }
 
     .section-header {
       display: flex;
@@ -307,9 +359,7 @@
       letter-spacing: -0.015em;
     }
 
-    .section-title-btn:hover .chevron-icon {
-      transform: translateX(2px);
-    }
+    .section-title-btn:hover .chevron-icon { transform: translateX(2px); }
 
     .chevron-icon {
       width: 16px;
@@ -339,23 +389,10 @@
       color: rgba(255, 255, 255, 0.85);
     }
 
-    .arrow-btn.is-active {
-      background: #a51822;
-      color: #ffffff;
-    }
-
-    .arrow-btn:hover:not(:disabled) {
-      filter: brightness(1.15);
-    }
-
-    .arrow-btn:active:not(:disabled) {
-      transform: scale(0.92);
-    }
-
-    .arrow-btn:disabled {
-      opacity: 0.55;
-      cursor: default;
-    }
+    .arrow-btn.is-active { background: #a51822; color: #ffffff; }
+    .arrow-btn:hover:not(:disabled) { filter: brightness(1.15); }
+    .arrow-btn:active:not(:disabled) { transform: scale(0.92); }
+    .arrow-btn:disabled { opacity: 0.55; cursor: default; }
 
     .btn-all-pill {
       display: inline-flex;
@@ -373,13 +410,8 @@
       transition: background-color 0.18s ease, transform 0.12s ease;
     }
 
-    .btn-all-pill:hover {
-      background: #ae1923;
-    }
-
-    .btn-all-pill:active {
-      transform: scale(0.95);
-    }
+    .btn-all-pill:hover { background: #ae1923; }
+    .btn-all-pill:active { transform: scale(0.95); }
 
     /* Horizontal Game Carousel */
     .cards-scroller {
@@ -393,9 +425,7 @@
       scroll-behavior: smooth;
     }
 
-    .cards-scroller::-webkit-scrollbar {
-      display: none;
-    }
+    .cards-scroller::-webkit-scrollbar { display: none; }
 
     .game-item {
       flex: 0 0 calc((100% - 20px) / 3);
@@ -420,17 +450,11 @@
         linear-gradient(180deg, rgba(40, 9, 12, 0.9) 0%, rgba(28, 7, 9, 0.95) 100%);
       position: relative;
       overflow: hidden;
-      transition: border-color 0.18s ease, transform 0.15s ease, background-color 0.18s ease;
+      transition: border-color 0.18s ease, transform 0.15s ease;
     }
 
-    .game-item:hover .game-card {
-      border-color: #d92632;
-      transform: translateY(-2px);
-    }
-
-    .game-item:active .game-card {
-      transform: scale(0.97);
-    }
+    .game-item:hover .game-card { border-color: #d92632; transform: translateY(-2px); }
+    .game-item:active .game-card { transform: scale(0.97); }
 
     .players-row {
       display: flex;
@@ -452,16 +476,8 @@
       box-shadow: 0 0 6px rgba(88, 201, 75, 0.45);
     }
 
-    .players-count {
-      font-weight: 700;
-      color: #ffffff;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .players-label {
-      font-weight: 400;
-      color: var(--text-secondary);
-    }
+    .players-count { font-weight: 700; color: #ffffff; font-variant-numeric: tabular-nums; }
+    .players-label { font-weight: 400; color: var(--text-secondary); }
 
     /* Bonus Card */
     .bonus-card {
@@ -475,28 +491,23 @@
         linear-gradient(180deg, rgba(38, 9, 12, 0.92) 0%, rgba(25, 6, 8, 0.96) 100%);
       cursor: pointer;
       display: block;
+      overflow: hidden;
+      position: relative;
+      text-align: left;
       transition: border-color 0.2s ease, transform 0.15s ease;
     }
 
-    .bonus-card:hover {
-      border-color: #d92632;
-    }
+    .bonus-card:hover { border-color: #d92632; }
+    .bonus-card:active { transform: scale(0.99); }
 
-    .bonus-card:active {
-      transform: scale(0.99);
-    }
-
-    /* Secondary View Grid (for "Игры" & "Бонусы" tabs) */
+    /* Secondary View Grid */
     .games-grid-view {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px 10px;
     }
 
-    .games-grid-view .game-item {
-      flex: initial;
-      min-width: 0;
-    }
+    .games-grid-view .game-item { flex: initial; min-width: 0; }
 
     .filter-pills {
       display: flex;
@@ -507,9 +518,7 @@
       padding-bottom: 2px;
     }
 
-    .filter-pills::-webkit-scrollbar {
-      display: none;
-    }
+    .filter-pills::-webkit-scrollbar { display: none; }
 
     .filter-pill {
       font-family: inherit;
@@ -551,37 +560,13 @@
       justify-content: center;
     }
 
-    .account-title {
-      font-size: 18px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .account-sub {
-      font-size: 13px;
-      color: var(--text-secondary);
-      margin-bottom: 16px;
-      line-height: 1.45;
-    }
-
-    .account-btns {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-    }
+    .account-title { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    .account-sub { font-size: 13px; color: var(--text-secondary); margin-bottom: 16px; line-height: 1.45; }
+    .account-btns { display: flex; gap: 10px; justify-content: center; }
 
     /* Footer */
-    .footer {
-      margin-top: 28px;
-      padding: 0 2px;
-    }
-
-    .social-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
+    .footer { margin-top: 28px; padding: 0 2px; }
+    .social-row { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
 
     .social-btn {
       width: 36px;
@@ -597,37 +582,14 @@
       transition: background-color 0.18s ease, transform 0.12s ease;
     }
 
-    .social-btn:hover {
-      background: #b01e28;
-      transform: translateY(-1px);
-    }
+    .social-btn:hover { background: #b01e28; transform: translateY(-1px); }
+    .social-btn:active { transform: scale(0.92); }
 
-    .social-btn:active {
-      transform: scale(0.92);
-    }
+    .footer-text { font-size: 11px; line-height: 1.45; color: #a8999a; margin-bottom: 14px; }
+    .footer-divider { height: 1px; background: var(--border-subtle); margin: 22px 0 18px; }
+    .footer-copyright { text-align: center; font-size: 11px; line-height: 1.5; color: #a8999a; padding-bottom: 6px; }
 
-    .footer-text {
-      font-size: 11px;
-      line-height: 1.45;
-      color: #a8999a;
-      margin-bottom: 14px;
-    }
-
-    .footer-divider {
-      height: 1px;
-      background: var(--border-subtle);
-      margin: 22px 0 18px;
-    }
-
-    .footer-copyright {
-      text-align: center;
-      font-size: 11px;
-      line-height: 1.5;
-      color: #a8999a;
-      padding-bottom: 6px;
-    }
-
-    /* Bottom Navigation Bar */
+    /* Bottom Navigation */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -664,25 +626,11 @@
       transition: color 0.16s ease, transform 0.1s ease;
     }
 
-    .nav-item:active {
-      transform: scale(0.92);
-    }
+    .nav-item:active { transform: scale(0.92); }
+    .nav-item svg { width: 24px; height: 24px; }
+    .nav-item.active, .nav-item.active svg { color: #d9222d; }
 
-    .nav-item svg {
-      width: 24px;
-      height: 24px;
-      transition: transform 0.16s ease, color 0.16s ease;
-    }
-
-    .nav-item.active {
-      color: #d9222d;
-    }
-
-    .nav-item.active svg {
-      color: #d9222d;
-    }
-
-    /* Side Drawer Menu */
+    /* Drawer & Modal */
     .overlay {
       position: fixed;
       inset: 0;
@@ -694,19 +642,15 @@
       transition: opacity 0.22s ease;
     }
 
-    .overlay.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .overlay.open { opacity: 1; pointer-events: auto; }
 
     .drawer {
       position: fixed;
       top: 0;
       bottom: 0;
-      left: 50%;
+      left: 0;
       width: min(300px, 82vw);
-      transform: translate(-50%, 0) translateX(-100%);
-      margin-left: -65px;
+      transform: translateX(-100%);
       z-index: 90;
       background: linear-gradient(180deg, #1a0507 0%, #0d0304 100%);
       border-right: 1px solid rgba(158, 27, 34, 0.45);
@@ -719,31 +663,11 @@
       transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
     }
 
-    @media (max-width: 480px) {
-      .drawer {
-        left: 0;
-        margin-left: 0;
-        transform: translateX(-100%);
-      }
-      .drawer.open {
-        transform: translateX(0);
-        opacity: 1;
-        pointer-events: auto;
-      }
+    @media (min-width: 481px) {
+      .drawer { left: calc(50% - 215px); }
     }
 
-    @media (min-width: 481px) {
-      .drawer {
-        left: calc(50% - 215px);
-        margin-left: 0;
-        transform: translateX(-20px);
-      }
-      .drawer.open {
-        transform: translateX(0);
-        opacity: 1;
-        pointer-events: auto;
-      }
-    }
+    .drawer.open { transform: translateX(0); opacity: 1; pointer-events: auto; }
 
     .drawer-header {
       display: flex;
@@ -767,11 +691,7 @@
       font-size: 16px;
     }
 
-    .drawer-links {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .drawer-links { display: flex; flex-direction: column; gap: 6px; }
 
     .drawer-link {
       display: flex;
@@ -787,7 +707,6 @@
       font-weight: 600;
       cursor: pointer;
       text-align: left;
-      transition: background-color 0.16s ease, border-color 0.16s ease;
     }
 
     .drawer-link:hover, .drawer-link.active {
@@ -795,7 +714,6 @@
       border-color: rgba(158, 27, 34, 0.45);
     }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -811,10 +729,7 @@
       transition: opacity 0.2s ease;
     }
 
-    .modal-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
 
     .modal-box {
       width: 100%;
@@ -824,36 +739,12 @@
       background: linear-gradient(180deg, #21070a 0%, #120405 100%);
       padding: 20px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
-      transform: scale(0.95);
-      transition: transform 0.2s ease;
     }
 
-    .modal-backdrop.open .modal-box {
-      transform: scale(1);
-    }
-
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .modal-title {
-      font-size: 18px;
-      font-weight: 700;
-    }
-
-    .form-group {
-      margin-bottom: 12px;
-    }
-
-    .form-label {
-      display: block;
-      font-size: 12px;
-      color: var(--text-secondary);
-      margin-bottom: 5px;
-    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .modal-title { font-size: 18px; font-weight: 700; }
+    .form-group { margin-bottom: 12px; }
+    .form-label { display: block; font-size: 12px; color: var(--text-secondary); margin-bottom: 5px; }
 
     .form-input {
       width: 100%;
@@ -865,12 +756,9 @@
       font-family: inherit;
       font-size: 14px;
       outline: none;
-      transition: border-color 0.16s ease;
     }
 
-    .form-input:focus {
-      border-color: #e0202b;
-    }
+    .form-input:focus { border-color: #e0202b; }
 
     .btn-submit {
       width: 100%;
@@ -886,16 +774,7 @@
       cursor: pointer;
     }
 
-    .btn-submit:hover {
-      background: linear-gradient(180deg, #de2530 0%, #b91822 100%);
-    }
-
-    .modal-hint {
-      font-size: 12px;
-      color: var(--text-secondary);
-      margin-top: 12px;
-      text-align: center;
-    }
+    .modal-hint { font-size: 12px; color: var(--text-secondary); margin-top: 12px; text-align: center; }
 
     .link-btn {
       background: none;
@@ -908,7 +787,6 @@
       text-decoration: underline;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       left: 50%;
@@ -926,18 +804,13 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- Top Header -->
     <header class="header">
       <button type="button" class="brand-logo" id="logoBtn" aria-label="MONKEY.BET Главная">
         <span class="brand-wordmark">
@@ -957,18 +830,37 @@
       </div>
     </header>
 
-    <!-- Main Content -->
     <main class="main-content">
-      <!-- HOME VIEW (Exact Match to Screenshot) -->
       <section class="view-panel active" id="view-home" aria-label="Главная страница">
-        <!-- Hero Banner -->
+        <!-- Hero Banner Carousel -->
         <div class="hero-wrapper">
           <div class="hero-card" id="heroCard" role="region" aria-label="Баннеры">
             <div class="hero-track" id="heroTrack">
-              <div class="hero-slide" data-slide="0"></div>
-              <div class="hero-slide" data-slide="1"></div>
-              <div class="hero-slide" data-slide="2"></div>
+              <!-- Slide 1: 10x iPhone 18 Pro Max -->
+              <div class="hero-slide hero-slide-1" data-slide="0">
+                <span class="hero-badge">Розыгрыш</span>
+                <h2 class="hero-title">10× iPhone<br>18 Pro Max</h2>
+                <p class="hero-sub">Лимитированный цвет бургунди</p>
+                <button type="button" class="hero-cta" data-action="bonuses">Участвовать</button>
+              </div>
+
+              <!-- Slide 2: Приветственный бонус за регистрацию -->
+              <div class="hero-slide hero-slide-2" data-slide="1">
+                <span class="hero-badge">За регистрацию</span>
+                <h2 class="hero-title">Приветственный<br>бонус</h2>
+                <p class="hero-sub">Крупный бонус и фриспины на старт</p>
+                <button type="button" class="hero-cta" data-action="register">Забрать бонус</button>
+              </div>
+
+              <!-- Slide 3: Пригласи друга -->
+              <div class="hero-slide hero-slide-3" data-slide="2">
+                <span class="hero-badge">Для друзей</span>
+                <h2 class="hero-title">Пригласи<br>друга</h2>
+                <p class="hero-sub">Бонус на баланс + скин</p>
+                <button type="button" class="hero-cta" data-action="bonuses">Подробнее</button>
+              </div>
             </div>
+
             <div class="hero-dots-pill" role="tablist" aria-label="Переключение слайдов">
               <button type="button" class="hero-dot active" data-index="0" aria-label="Слайд 1"></button>
               <button type="button" class="hero-dot" data-index="1" aria-label="Слайд 2"></button>
@@ -995,7 +887,6 @@
               </button>
             </div>
           </div>
-
           <div class="cards-scroller" id="popularScroller"></div>
         </section>
 
@@ -1017,7 +908,6 @@
               </button>
             </div>
           </div>
-
           <div class="cards-scroller" id="allGamesScroller"></div>
         </section>
 
@@ -1032,8 +922,11 @@
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
             </button>
           </div>
-
-          <button type="button" class="bonus-card" data-nav="bonuses" aria-label="Открыть раздел бонусов"></button>
+          <button type="button" class="bonus-card hero-slide hero-slide-2" data-nav="bonuses" aria-label="Приветственный бонус за регистрацию">
+            <span class="hero-badge">За регистрацию</span>
+            <span class="hero-title">Приветственный<br>бонус</span>
+            <span class="hero-sub">Крупный бонус и фриспины на старт</span>
+          </button>
         </section>
       </section>
 
@@ -1044,9 +937,21 @@
           <button type="button" class="btn-all-pill" data-nav="home">Главная</button>
         </div>
         <div style="display:flex;flex-direction:column;gap:14px;">
-          <div class="bonus-card" style="min-height:170px;" role="button" tabindex="0" data-bonus="Приветственный пакет"></div>
-          <div class="bonus-card" style="min-height:170px;" role="button" tabindex="0" data-bonus="Кешбэк недели"></div>
-          <div class="bonus-card" style="min-height:170px;" role="button" tabindex="0" data-bonus="Промо-акция"></div>
+          <div class="bonus-card hero-slide hero-slide-2" style="min-height:175px;" role="button" tabindex="0" data-bonus="Приветственный бонус за регистрацию">
+            <span class="hero-badge">За регистрацию</span>
+            <span class="hero-title">Приветственный<br>бонус</span>
+            <span class="hero-sub">Крупный бонус и фриспины на старт</span>
+          </div>
+          <div class="bonus-card hero-slide hero-slide-1" style="min-height:175px;" role="button" tabindex="0" data-bonus="Розыгрыш 10× iPhone 18 Pro Max">
+            <span class="hero-badge">Розыгрыш</span>
+            <span class="hero-title">10× iPhone<br>18 Pro Max</span>
+            <span class="hero-sub">Цвет бургунди</span>
+          </div>
+          <div class="bonus-card hero-slide hero-slide-3" style="min-height:175px;" role="button" tabindex="0" data-bonus="Пригласи друга">
+            <span class="hero-badge">Для друзей</span>
+            <span class="hero-title">Пригласи друга</span>
+            <span class="hero-sub">Бонус на баланс + скин</span>
+          </div>
         </div>
       </section>
 
@@ -1076,7 +981,7 @@
             <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" color="#ffffff"><path d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg>
           </div>
           <div class="account-title" id="accountTitle">Вы не авторизованы</div>
-          <p class="account-sub" id="accountSub">Войдите или создайте аккаунт, чтобы сохранять прогресс и получать доступ к бонусам.</p>
+          <p class="account-sub" id="accountSub">Войдите или создайте аккаунт, чтобы забрать приветственный бонус.</p>
           <div class="account-btns" id="accountBtns">
             <button type="button" class="btn-header btn-login" id="acctLoginBtn">Войти</button>
             <button type="button" class="btn-header btn-register" id="acctRegBtn">Регистрация</button>
@@ -1084,7 +989,6 @@
         </div>
       </section>
 
-      <!-- Footer (shared across views) -->
       <footer class="footer">
         <div class="social-row">
           <button type="button" class="social-btn" data-contact="Telegram" aria-label="Telegram">
@@ -1203,7 +1107,6 @@
     </div>
   </div>
 
-  <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -1240,9 +1143,7 @@
       toastEl.textContent = msg;
       toastEl.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toastEl.classList.remove('show');
-      }, 2200);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
     }
 
     function createGameCardMarkup(game) {
@@ -1270,11 +1171,8 @@
     function renderFullGames() {
       const grid = document.getElementById('gamesGridFull');
       const combined = [...POPULAR_GAMES, ...ALL_GAMES];
-      const filtered = state.filter === 'all'
-        ? combined
-        : combined.filter(g => g.category === state.filter);
+      const filtered = state.filter === 'all' ? combined : combined.filter(g => g.category === state.filter);
       grid.innerHTML = filtered.map(createGameCardMarkup).join('');
-
       document.querySelectorAll('#gameFilters .filter-pill').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.filter === state.filter);
       });
@@ -1294,29 +1192,18 @@
       const scroller = document.getElementById(scrollerId);
       const prevBtn = document.getElementById(prevId);
       const nextBtn = document.getElementById(nextId);
-
       const getStep = () => Math.max(120, Math.round(scroller.clientWidth * 0.68));
-
-      prevBtn.addEventListener('click', () => {
-        scroller.scrollBy({ left: -getStep(), behavior: 'smooth' });
-      });
-      nextBtn.addEventListener('click', () => {
-        scroller.scrollBy({ left: getStep(), behavior: 'smooth' });
-      });
-      scroller.addEventListener('scroll', () => {
-        updateArrowStates(scroller, prevBtn, nextBtn);
-      }, { passive: true });
-      window.addEventListener('resize', () => {
-        updateArrowStates(scroller, prevBtn, nextBtn);
-      });
+      prevBtn.addEventListener('click', () => scroller.scrollBy({ left: -getStep(), behavior: 'smooth' }));
+      nextBtn.addEventListener('click', () => scroller.scrollBy({ left: getStep(), behavior: 'smooth' }));
+      scroller.addEventListener('scroll', () => updateArrowStates(scroller, prevBtn, nextBtn), { passive: true });
+      window.addEventListener('resize', () => updateArrowStates(scroller, prevBtn, nextBtn));
     }
 
     // Hero Carousel
     function setHeroSlide(index) {
       const total = 3;
       state.heroIndex = ((index % total) + total) % total;
-      const track = document.getElementById('heroTrack');
-      track.style.transform = `translateX(-${state.heroIndex * 100}%)`;
+      document.getElementById('heroTrack').style.transform = `translateX(-${state.heroIndex * 100}%)`;
       document.querySelectorAll('.hero-dot').forEach((dot, i) => {
         dot.classList.toggle('active', i === state.heroIndex);
       });
@@ -1331,48 +1218,45 @@
 
     const heroCard = document.getElementById('heroCard');
     let touchStartX = 0;
-    heroCard.addEventListener('touchstart', (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-    }, { passive: true });
+    heroCard.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
     heroCard.addEventListener('touchend', (e) => {
       const diff = e.changedTouches[0].screenX - touchStartX;
-      if (Math.abs(diff) > 36) {
-        setHeroSlide(state.heroIndex + (diff < 0 ? 1 : -1));
-      }
+      if (Math.abs(diff) > 36) setHeroSlide(state.heroIndex + (diff < 0 ? 1 : -1));
     }, { passive: true });
-    heroCard.addEventListener('click', () => {
+    heroCard.addEventListener('click', (e) => {
+      if (e.target.closest('.hero-cta') || e.target.closest('.hero-dot')) return;
       setHeroSlide(state.heroIndex + 1);
     });
 
-    // Navigation & Views
     function navigateTo(view, filter = null) {
       state.view = view;
       if (filter) state.filter = filter;
-
       document.querySelectorAll('.view-panel').forEach(panel => {
         panel.classList.toggle('active', panel.id === `view-${view}`);
       });
-
       document.querySelectorAll('.bottom-nav .nav-item[data-nav]').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.nav === view);
       });
-
       document.querySelectorAll('.drawer-link[data-nav]').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.nav === view && (!btn.dataset.filter || btn.dataset.filter === state.filter));
       });
-
-      if (view === 'games') {
-        renderFullGames();
-      }
-      if (view === 'account') {
-        renderAccountState();
-      }
-
+      if (view === 'games') renderFullGames();
+      if (view === 'account') renderAccountState();
       closeDrawer();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     document.addEventListener('click', (e) => {
+      const actionBtn = e.target.closest('[data-action]');
+      if (actionBtn) {
+        if (actionBtn.dataset.action === 'register') {
+          openAuthModal('register');
+        } else if (actionBtn.dataset.action === 'bonuses') {
+          navigateTo('bonuses');
+        }
+        return;
+      }
+
       const navTrigger = e.target.closest('[data-nav]');
       if (navTrigger) {
         navigateTo(navTrigger.dataset.nav, navTrigger.dataset.filter || null);
@@ -1387,7 +1271,7 @@
 
       const bonusBtn = e.target.closest('[data-bonus]');
       if (bonusBtn) {
-        showToast(`Раздел: ${bonusBtn.dataset.bonus}`);
+        showToast(bonusBtn.dataset.bonus);
         return;
       }
 
@@ -1399,7 +1283,6 @@
 
     document.getElementById('logoBtn').addEventListener('click', () => navigateTo('home'));
 
-    // Filter pills in Games View
     document.getElementById('gameFilters').addEventListener('click', (e) => {
       const pill = e.target.closest('.filter-pill');
       if (!pill) return;
@@ -1407,20 +1290,11 @@
       renderFullGames();
     });
 
-    // Side Drawer
+    // Drawer
     const menuDrawer = document.getElementById('menuDrawer');
     const drawerOverlay = document.getElementById('drawerOverlay');
-
-    function openDrawer() {
-      menuDrawer.classList.add('open');
-      drawerOverlay.classList.add('open');
-    }
-
-    function closeDrawer() {
-      menuDrawer.classList.remove('open');
-      drawerOverlay.classList.remove('open');
-    }
-
+    function openDrawer() { menuDrawer.classList.add('open'); drawerOverlay.classList.add('open'); }
+    function closeDrawer() { menuDrawer.classList.remove('open'); drawerOverlay.classList.remove('open'); }
     document.getElementById('navMenuBtn').addEventListener('click', openDrawer);
     document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
     drawerOverlay.addEventListener('click', closeDrawer);
@@ -1436,19 +1310,15 @@
       state.authMode = mode;
       const isLogin = mode === 'login';
       authModalTitle.textContent = isLogin ? 'Войти' : 'Регистрация';
-      authSubmitBtn.textContent = isLogin ? 'Войти' : 'Создать аккаунт';
+      authSubmitBtn.textContent = isLogin ? 'Войти' : 'Создать аккаунт и забрать бонус';
       authSwitchText.innerHTML = isLogin
         ? 'Нет аккаунта? <button type="button" class="link-btn" id="switchAuthMode">Регистрация</button>'
         : 'Уже есть аккаунт? <button type="button" class="link-btn" id="switchAuthMode">Войти</button>';
-      document.getElementById('switchAuthMode').addEventListener('click', () => {
-        openAuthModal(isLogin ? 'register' : 'login');
-      });
+      document.getElementById('switchAuthMode').addEventListener('click', () => openAuthModal(isLogin ? 'register' : 'login'));
       authModal.classList.add('open');
     }
 
-    function closeAuthModal() {
-      authModal.classList.remove('open');
-    }
+    function closeAuthModal() { authModal.classList.remove('open'); }
 
     function renderAccountState() {
       const headerArea = document.getElementById('headerAuthArea');
@@ -1457,9 +1327,7 @@
       const acctBtns = document.getElementById('accountBtns');
 
       if (state.user) {
-        headerArea.innerHTML = `
-          <button type="button" class="btn-header btn-login" id="headerProfileBtn">${state.user}</button>
-        `;
+        headerArea.innerHTML = `<button type="button" class="btn-header btn-login" id="headerProfileBtn">${state.user}</button>`;
         document.getElementById('headerProfileBtn').addEventListener('click', () => navigateTo('account'));
         acctTitle.textContent = state.user;
         acctSub.textContent = 'Демо-сессия активна. Профиль готов к подключению бэкенда.';
@@ -1477,7 +1345,7 @@
         document.getElementById('openLoginBtn').addEventListener('click', () => openAuthModal('login'));
         document.getElementById('openRegisterBtn').addEventListener('click', () => openAuthModal('register'));
         acctTitle.textContent = 'Вы не авторизованы';
-        acctSub.textContent = 'Войдите или создайте аккаунт, чтобы сохранять прогресс и получать доступ к бонусам.';
+        acctSub.textContent = 'Войдите или создайте аккаунт, чтобы забрать приветственный бонус.';
         acctBtns.innerHTML = `
           <button type="button" class="btn-header btn-login" id="acctLoginBtn">Войти</button>
           <button type="button" class="btn-header btn-register" id="acctRegBtn">Регистрация</button>
@@ -1488,9 +1356,7 @@
     }
 
     document.getElementById('closeAuthModal').addEventListener('click', closeAuthModal);
-    authModal.addEventListener('click', (e) => {
-      if (e.target === authModal) closeAuthModal();
-    });
+    authModal.addEventListener('click', (e) => { if (e.target === authModal) closeAuthModal(); });
 
     authForm.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -1500,10 +1366,9 @@
       closeAuthModal();
       authForm.reset();
       renderAccountState();
-      showToast(state.authMode === 'login' ? `Добро пожаловать, ${state.user}` : 'Аккаунт создан (демо)');
+      showToast(state.authMode === 'login' ? `Добро пожаловать, ${state.user}` : 'Аккаунт создан — бонус начислен (демо)');
     });
 
-    // Init
     renderCarousels();
     renderAccountState();
     bindCarousel('popularScroller', 'popPrev', 'popNext');
