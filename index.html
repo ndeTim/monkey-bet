@@ -1044,6 +1044,154 @@
       .bottom-nav { display: none; }
       .toast { bottom: 24px; }
     }
+
+    /* Language Switcher */
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .lang-switcher {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+      background: var(--surface-btn-dark);
+      border: 1px solid rgba(185, 28, 37, 0.34);
+      border-radius: 10px;
+      padding: 9px 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .lang-btn:hover {
+      background: var(--surface-btn-dark-hover);
+      border-color: rgba(224, 32, 43, 0.6);
+    }
+
+    .lang-btn svg {
+      width: 13px;
+      height: 13px;
+      opacity: 0.85;
+    }
+
+    .lang-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      min-width: 148px;
+      border-radius: 12px;
+      border: 1px solid rgba(158, 27, 34, 0.55);
+      background: #170507;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.72);
+      padding: 5px;
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      z-index: 120;
+    }
+
+    .lang-menu.open { display: flex; }
+
+    .lang-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: #e4d2d4;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .lang-option:hover {
+      background: rgba(185, 28, 37, 0.22);
+      color: #ffffff;
+    }
+
+    .lang-option.active {
+      background: rgba(185, 28, 37, 0.34);
+      color: #ffffff;
+    }
+
+    .lang-code {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #f3c4c7;
+      opacity: 0.85;
+    }
+
+    .drawer-lang-block {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .drawer-lang-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    .drawer-lang-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .drawer-lang-pill {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: var(--surface-btn-dark);
+      border: 1px solid rgba(158, 27, 34, 0.32);
+      border-radius: 999px;
+      padding: 6px 11px;
+      cursor: pointer;
+    }
+
+    .drawer-lang-pill.active {
+      background: #a51822;
+      border-color: #e0202b;
+      color: #ffffff;
+    }
+
+    @media (max-width: 400px) {
+      .header { padding: 12px 10px; }
+      .brand-logo-img { height: 22px; max-width: 118px; }
+      .btn-header { font-size: 11.5px; padding: 8px 10px; border-radius: 8px; }
+      .lang-btn { font-size: 11px; padding: 7px 7px; border-radius: 8px; }
+    }
+
+    @media (min-width: 900px) {
+      .header-right { gap: 10px; }
+      .lang-btn { font-size: 13px; padding: 10px 12px; }
+    }
   </style>
 </head>
 <body>
@@ -1069,9 +1217,24 @@
         <button type="button" class="desktop-nav-btn" data-nav="account">Аккаунт</button>
       </nav>
 
-      <div class="header-actions" id="headerAuthArea">
-        <button type="button" class="btn-header btn-login" id="openLoginBtn">Войти</button>
-        <button type="button" class="btn-header btn-register" id="openRegisterBtn">Регистрация</button>
+      <div class="header-right">
+        <div class="lang-switcher" id="langSwitcher">
+          <button type="button" class="lang-btn" id="langToggleBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Язык">
+            <span id="currentLangCode">RU</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="lang-menu" id="langMenu" role="listbox" aria-label="Выбор языка">
+            <button type="button" class="lang-option active" data-lang="ru"><span>Русский</span><span class="lang-code">RU</span></button>
+            <button type="button" class="lang-option" data-lang="uk"><span>Українська</span><span class="lang-code">UK</span></button>
+            <button type="button" class="lang-option" data-lang="en"><span>English</span><span class="lang-code">EN</span></button>
+            <button type="button" class="lang-option" data-lang="es"><span>Español</span><span class="lang-code">ES</span></button>
+            <button type="button" class="lang-option" data-lang="fr"><span>Français</span><span class="lang-code">FR</span></button>
+          </div>
+        </div>
+        <div class="header-actions" id="headerAuthArea">
+          <button type="button" class="btn-header btn-login" id="openLoginBtn">Войти</button>
+          <button type="button" class="btn-header btn-register" id="openRegisterBtn">Регистрация</button>
+        </div>
       </div>
     </header>
 
@@ -1338,6 +1501,16 @@
       <button type="button" class="drawer-link" data-nav="games" data-filter="all">Все игры</button>
       <button type="button" class="drawer-link" data-nav="bonuses">Бонусы</button>
       <button type="button" class="drawer-link" data-nav="account">Аккаунт</button>
+    </div>
+    <div class="drawer-lang-block">
+      <div class="drawer-lang-label" id="drawerLangLabel">Язык</div>
+      <div class="drawer-lang-grid" id="drawerLangGrid">
+        <button type="button" class="drawer-lang-pill active" data-lang="ru">RU</button>
+        <button type="button" class="drawer-lang-pill" data-lang="uk">UK</button>
+        <button type="button" class="drawer-lang-pill" data-lang="en">EN</button>
+        <button type="button" class="drawer-lang-pill" data-lang="es">ES</button>
+        <button type="button" class="drawer-lang-pill" data-lang="fr">FR</button>
+      </div>
     </div>
   </aside>
 
@@ -1642,6 +1815,561 @@
     renderAccountState();
     bindCarousel('popularScroller', 'popPrev', 'popNext');
     bindCarousel('allGamesScroller', 'allPrev', 'allNext');
+
+    // ===== Multi-language Support (RU, UK, EN, ES, FR) =====
+    const I18N = {
+      ru: {
+        title: 'MONKEY.BET — Главная',
+        langLabel: 'Язык',
+        login: 'Войти',
+        register: 'Регистрация',
+        logout: 'Выйти',
+        createAcctBonus: 'Создать аккаунт и забрать бонус',
+        navMenu: 'Меню',
+        navHome: 'Главная',
+        navBonuses: 'Бонусы',
+        navGames: 'Игры',
+        navAccount: 'Аккаунт',
+        popular: 'Популярные',
+        allGames: 'Все игры',
+        bonuses: 'Бонусы',
+        all: 'Все',
+        playing: 'играют',
+        filterAll: 'Все игры',
+        filterPopular: 'Популярные',
+        filterNew: 'Новые',
+        filterMini: 'Мини-игры',
+        b1Badge: 'Розыгрыш',
+        b1Title: '10× iPhone<br>18 Pro Max',
+        b1Sub: 'Лимитированный цвет бургунди',
+        b1SubShort: 'Цвет бургунди',
+        b1Cta: 'Участвовать',
+        b2Badge: 'За регистрацию',
+        b2Title: 'Приветственный<br>бонус',
+        b2Sub: 'Крупный бонус и фриспины на старт',
+        b2SubShort: 'Крупный бонус и фриспины',
+        b2Cta: 'Забрать бонус',
+        b3Badge: 'Для друзей',
+        b3Title: 'Пригласи<br>друга',
+        b3TitleShort: 'Пригласи друга',
+        b3Sub: 'Бонус на баланс + скин',
+        b3Cta: 'Подробнее',
+        acctLoggedOut: 'Вы не авторизованы',
+        acctLoggedOutSub: 'Войдите или создайте аккаунт, чтобы забрать приветственный бонус.',
+        acctLoggedInSub: 'Демо-сессия активна. Профиль готов к подключению бэкенда.',
+        emailLabel: 'Email или логин',
+        passwordLabel: 'Пароль',
+        noAccount: 'Нет аккаунта?',
+        haveAccount: 'Уже есть аккаунт?',
+        footerP1: '© 2027 MONKEY.BET - игровая платформа, объединяющая коллекцию мини-игр и развлекательных возможностей. Мы стремимся обеспечить удобный и комфортный пользовательский опыт для каждого посетителя.',
+        footerP2: 'Продолжая пользоваться сайтом, вы соглашаетесь с нашими Условиями использования и Политикой конфиденциальности. Для корректной работы платформы могут использоваться файлы cookie.',
+        footerCopy: '© MONKEY.BET · Все права защищены',
+        toastGame: 'Карточка игры готова — подключим игру на следующем шаге',
+        toastContact: 'скоро подключим ссылку',
+        toastLogout: 'Вы вышли из аккаунта',
+        toastWelcome: 'Добро пожаловать,',
+        toastRegistered: 'Аккаунт создан — бонус начислен (демо)',
+        support: 'Поддержка',
+        bonusB1: 'Розыгрыш 10× iPhone 18 Pro Max',
+        bonusB2: 'Приветственный бонус за регистрацию',
+        bonusB3: 'Пригласи друга'
+      },
+      uk: {
+        title: 'MONKEY.BET — Головна',
+        langLabel: 'Мова',
+        login: 'Увійти',
+        register: 'Реєстрація',
+        logout: 'Вийти',
+        createAcctBonus: 'Створити акаунт і забрати бонус',
+        navMenu: 'Меню',
+        navHome: 'Головна',
+        navBonuses: 'Бонуси',
+        navGames: 'Ігри',
+        navAccount: 'Акаунт',
+        popular: 'Популярні',
+        allGames: 'Усі ігри',
+        bonuses: 'Бонуси',
+        all: 'Усі',
+        playing: 'грають',
+        filterAll: 'Усі ігри',
+        filterPopular: 'Популярні',
+        filterNew: 'Нові',
+        filterMini: 'Міні-ігри',
+        b1Badge: 'Розіграш',
+        b1Title: '10× iPhone<br>18 Pro Max',
+        b1Sub: 'Лімітований колір бургунді',
+        b1SubShort: 'Колір бургунді',
+        b1Cta: 'Взяти участь',
+        b2Badge: 'За реєстрацію',
+        b2Title: 'Вітальний<br>бонус',
+        b2Sub: 'Великий бонус і фріспіни на старт',
+        b2SubShort: 'Великий бонус і фріспіни',
+        b2Cta: 'Забрати бонус',
+        b3Badge: 'Для друзів',
+        b3Title: 'Запроси<br>друга',
+        b3TitleShort: 'Запроси друга',
+        b3Sub: 'Бонус на баланс + скін',
+        b3Cta: 'Детальніше',
+        acctLoggedOut: 'Ви не авторизовані',
+        acctLoggedOutSub: 'Увійдіть або створіть акаунт, щоб забрати вітальний бонус.',
+        acctLoggedInSub: 'Демо-сесія активна. Профіль готовий до підключення бекенду.',
+        emailLabel: 'Email або логін',
+        passwordLabel: 'Пароль',
+        noAccount: 'Немає акаунта?',
+        haveAccount: 'Вже є акаунт?',
+        footerP1: '© 2027 MONKEY.BET - ігрова платформа, що об’єднує колекцію міні-ігор і розважальних можливостей. Ми прагнемо забезпечити зручний і комфортний досвід для кожного відвідувача.',
+        footerP2: 'Продовжуючи користуватися сайтом, ви погоджуєтеся з нашими Умовами використання та Політикою конфіденційності. Для коректної роботи платформи можуть використовуватися файли cookie.',
+        footerCopy: '© MONKEY.BET · Усі права захищено',
+        toastGame: 'Картка гри готова — підключимо гру на наступному кроці',
+        toastContact: 'незабаром підключимо посилання',
+        toastLogout: 'Ви вийшли з акаунта',
+        toastWelcome: 'Ласкаво просимо,',
+        toastRegistered: 'Акаунт створено — бонус нараховано (демо)',
+        support: 'Підтримка',
+        bonusB1: 'Розіграш 10× iPhone 18 Pro Max',
+        bonusB2: 'Вітальний бонус за реєстрацію',
+        bonusB3: 'Запроси друга'
+      },
+      en: {
+        title: 'MONKEY.BET — Home',
+        langLabel: 'Language',
+        login: 'Log in',
+        register: 'Sign up',
+        logout: 'Log out',
+        createAcctBonus: 'Create account & claim bonus',
+        navMenu: 'Menu',
+        navHome: 'Home',
+        navBonuses: 'Bonuses',
+        navGames: 'Games',
+        navAccount: 'Account',
+        popular: 'Popular',
+        allGames: 'All games',
+        bonuses: 'Bonuses',
+        all: 'All',
+        playing: 'playing',
+        filterAll: 'All games',
+        filterPopular: 'Popular',
+        filterNew: 'New',
+        filterMini: 'Mini-games',
+        b1Badge: 'Giveaway',
+        b1Title: '10× iPhone<br>18 Pro Max',
+        b1Sub: 'Limited burgundy edition',
+        b1SubShort: 'Burgundy edition',
+        b1Cta: 'Participate',
+        b2Badge: 'Welcome offer',
+        b2Title: 'Welcome<br>bonus',
+        b2Sub: 'Big bonus & free spins to start',
+        b2SubShort: 'Big bonus & free spins',
+        b2Cta: 'Claim bonus',
+        b3Badge: 'Invite friends',
+        b3Title: 'Invite a<br>friend',
+        b3TitleShort: 'Invite a friend',
+        b3Sub: 'Balance bonus + skin',
+        b3Cta: 'Learn more',
+        acctLoggedOut: 'Not signed in',
+        acctLoggedOutSub: 'Log in or create an account to claim your welcome bonus.',
+        acctLoggedInSub: 'Demo session is active. Ready to connect a backend.',
+        emailLabel: 'Email or username',
+        passwordLabel: 'Password',
+        noAccount: "Don't have an account?",
+        haveAccount: 'Already have an account?',
+        footerP1: '© 2027 MONKEY.BET is a gaming platform combining a collection of mini-games and entertainment features. We strive to provide a smooth and comfortable experience for every visitor.',
+        footerP2: 'By continuing to use this site, you agree to our Terms of Use and Privacy Policy. Cookies may be used for proper platform operation.',
+        footerCopy: '© MONKEY.BET · All rights reserved',
+        toastGame: 'Game card ready — we will connect the game next',
+        toastContact: 'link coming soon',
+        toastLogout: 'You have logged out',
+        toastWelcome: 'Welcome,',
+        toastRegistered: 'Account created — bonus added (demo)',
+        support: 'Support',
+        bonusB1: '10× iPhone 18 Pro Max Giveaway',
+        bonusB2: 'Welcome registration bonus',
+        bonusB3: 'Invite a friend'
+      },
+      es: {
+        title: 'MONKEY.BET — Inicio',
+        langLabel: 'Idioma',
+        login: 'Entrar',
+        register: 'Registro',
+        logout: 'Salir',
+        createAcctBonus: 'Crear cuenta y reclamar bono',
+        navMenu: 'Menú',
+        navHome: 'Inicio',
+        navBonuses: 'Bonos',
+        navGames: 'Juegos',
+        navAccount: 'Cuenta',
+        popular: 'Populares',
+        allGames: 'Todos',
+        bonuses: 'Bonos',
+        all: 'Ver todo',
+        playing: 'jugando',
+        filterAll: 'Todos',
+        filterPopular: 'Populares',
+        filterNew: 'Nuevos',
+        filterMini: 'Minijuegos',
+        b1Badge: 'Sorteo',
+        b1Title: '10× iPhone<br>18 Pro Max',
+        b1Sub: 'Edición limitada burdeos',
+        b1SubShort: 'Color burdeos',
+        b1Cta: 'Participar',
+        b2Badge: 'Por registro',
+        b2Title: 'Bono de<br>bienvenida',
+        b2Sub: 'Gran bono y giros gratis al empezar',
+        b2SubShort: 'Gran bono y giros gratis',
+        b2Cta: 'Reclamar bono',
+        b3Badge: 'Para amigos',
+        b3Title: 'Invita a un<br>amigo',
+        b3TitleShort: 'Invita a un amigo',
+        b3Sub: 'Bono de saldo + skin',
+        b3Cta: 'Ver más',
+        acctLoggedOut: 'No has iniciado sesión',
+        acctLoggedOutSub: 'Inicia sesión o crea una cuenta para reclamar tu bono de bienvenida.',
+        acctLoggedInSub: 'Sesión demo activa. Perfil listo para conectar el backend.',
+        emailLabel: 'Email o usuario',
+        passwordLabel: 'Contraseña',
+        noAccount: '¿No tienes cuenta?',
+        haveAccount: '¿Ya tienes cuenta?',
+        footerP1: '© 2027 MONKEY.BET es una plataforma de juegos que reúne una colección de minijuegos y entretenimiento. Buscamos ofrecer una experiencia cómoda y fluida para cada visitante.',
+        footerP2: 'Al continuar utilizando el sitio, aceptas nuestros Términos de uso y Política de privacidad. Se pueden utilizar cookies para el correcto funcionamiento de la plataforma.',
+        footerCopy: '© MONKEY.BET · Todos los derechos reservados',
+        toastGame: 'Tarjeta lista — conectaremos el juego en el siguiente paso',
+        toastContact: 'enlace disponible pronto',
+        toastLogout: 'Has cerrado sesión',
+        toastWelcome: 'Bienvenido,',
+        toastRegistered: 'Cuenta creada — bono acreditado (demo)',
+        support: 'Soporte',
+        bonusB1: 'Sorteo 10× iPhone 18 Pro Max',
+        bonusB2: 'Bono de bienvenida por registro',
+        bonusB3: 'Invita a un amigo'
+      },
+      fr: {
+        title: 'MONKEY.BET — Accueil',
+        langLabel: 'Langue',
+        login: 'Connexion',
+        register: 'Inscription',
+        logout: 'Déconnexion',
+        createAcctBonus: 'Créer un compte et obtenir le bonus',
+        navMenu: 'Menu',
+        navHome: 'Accueil',
+        navBonuses: 'Bonus',
+        navGames: 'Jeux',
+        navAccount: 'Compte',
+        popular: 'Populaires',
+        allGames: 'Tous les jeux',
+        bonuses: 'Bonus',
+        all: 'Tout',
+        playing: 'jouent',
+        filterAll: 'Tous les jeux',
+        filterPopular: 'Populaires',
+        filterNew: 'Nouveaux',
+        filterMini: 'Mini-jeux',
+        b1Badge: 'Tirage',
+        b1Title: '10× iPhone<br>18 Pro Max',
+        b1Sub: 'Édition limitée bordeaux',
+        b1SubShort: 'Couleur bordeaux',
+        b1Cta: 'Participer',
+        b2Badge: 'Inscription',
+        b2Title: 'Bonus de<br>bienvenue',
+        b2Sub: 'Gros bonus et tours gratuits au départ',
+        b2SubShort: 'Gros bonus et tours gratuits',
+        b2Cta: 'Réclamer',
+        b3Badge: 'Parrainage',
+        b3Title: 'Invite un<br>ami',
+        b3TitleShort: 'Invite un ami',
+        b3Sub: 'Bonus de solde + skin',
+        b3Cta: 'En savoir plus',
+        acctLoggedOut: 'Non connecté',
+        acctLoggedOutSub: 'Connectez-vous ou créez un compte pour réclamer votre bonus de bienvenue.',
+        acctLoggedInSub: 'Session démo active. Prêt à connecter un backend.',
+        emailLabel: 'Email ou identifiant',
+        passwordLabel: 'Mot de passe',
+        noAccount: 'Pas de compte ?',
+        haveAccount: 'Déjà un compte ?',
+        footerP1: '© 2027 MONKEY.BET est une plateforme de jeu réunissant une collection de mini-jeux et de divertissements. Nous offrons une expérience fluide et confortable à chaque visiteur.',
+        footerP2: 'En continuant à utiliser ce site, vous acceptez nos Conditions d’utilisation et notre Politique de confidentialité. Des cookies peuvent être utilisés pour le bon fonctionnement de la plateforme.',
+        footerCopy: '© MONKEY.BET · Tous droits réservés',
+        toastGame: 'Carte prête — nous connecterons le jeu à l’étape suivante',
+        toastContact: 'lien bientôt disponible',
+        toastLogout: 'Vous êtes déconnecté',
+        toastWelcome: 'Bienvenue,',
+        toastRegistered: 'Compte créé — bonus crédité (démo)',
+        support: 'Support',
+        bonusB1: 'Tirage 10× iPhone 18 Pro Max',
+        bonusB2: 'Bonus de bienvenue à l’inscription',
+        bonusB3: 'Invite un ami'
+      }
+    };
+
+    try {
+      const savedLang = localStorage.getItem('monkey_lang');
+      if (savedLang && I18N[savedLang]) state.lang = savedLang;
+      else state.lang = 'ru';
+    } catch (e) {
+      state.lang = 'ru';
+    }
+
+    function t(key) {
+      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.ru[key] || key;
+    }
+
+    function applyLanguage(lang) {
+      if (!I18N[lang]) return;
+      state.lang = lang;
+      try { localStorage.setItem('monkey_lang', lang); } catch (e) {}
+
+      document.documentElement.lang = lang;
+      document.title = t('title');
+
+      const codeEl = document.getElementById('currentLangCode');
+      if (codeEl) codeEl.textContent = lang.toUpperCase();
+
+      const drawerLangLabel = document.getElementById('drawerLangLabel');
+      if (drawerLangLabel) drawerLangLabel.textContent = t('langLabel');
+
+      document.querySelectorAll('[data-lang]').forEach(el => {
+        el.classList.toggle('active', el.dataset.lang === lang);
+      });
+
+      // Desktop nav
+      const dNav = document.querySelectorAll('.desktop-nav .desktop-nav-btn');
+      if (dNav.length >= 4) {
+        dNav[0].textContent = t('navHome');
+        dNav[1].textContent = t('navBonuses');
+        dNav[2].textContent = t('navGames');
+        dNav[3].textContent = t('navAccount');
+      }
+
+      // Bottom nav
+      const bNav = {
+        navMenuBtn: t('navMenu'),
+        home: t('navHome'),
+        bonuses: t('navBonuses'),
+        games: t('navGames'),
+        account: t('navAccount')
+      };
+      const menuBtnSpan = document.querySelector('#navMenuBtn span');
+      if (menuBtnSpan) menuBtnSpan.textContent = bNav.navMenu;
+      document.querySelectorAll('.bottom-nav .nav-item[data-nav]').forEach(btn => {
+        const sp = btn.querySelector('span');
+        if (sp && bNav[btn.dataset.nav]) sp.textContent = bNav[btn.dataset.nav];
+      });
+
+      // Drawer nav
+      const drLinks = document.querySelectorAll('.drawer-links .drawer-link');
+      if (drLinks.length >= 5) {
+        drLinks[0].textContent = t('navHome');
+        drLinks[1].textContent = t('popular');
+        drLinks[2].textContent = t('allGames');
+        drLinks[3].textContent = t('bonuses');
+        drLinks[4].textContent = t('navAccount');
+      }
+
+      // Hero Slides
+      const s1 = document.querySelector('.hero-track .hero-slide-1');
+      if (s1) {
+        s1.querySelector('.hero-badge').textContent = t('b1Badge');
+        s1.querySelector('.hero-title').innerHTML = t('b1Title');
+        s1.querySelector('.hero-sub').textContent = t('b1Sub');
+        s1.querySelector('.hero-cta').textContent = t('b1Cta');
+      }
+      const s2 = document.querySelector('.hero-track .hero-slide-2');
+      if (s2) {
+        s2.querySelector('.hero-badge').textContent = t('b2Badge');
+        s2.querySelector('.hero-title').innerHTML = t('b2Title');
+        s2.querySelector('.hero-sub').textContent = t('b2Sub');
+        s2.querySelector('.hero-cta').textContent = t('b2Cta');
+      }
+      const s3 = document.querySelector('.hero-track .hero-slide-3');
+      if (s3) {
+        s3.querySelector('.hero-badge').textContent = t('b3Badge');
+        s3.querySelector('.hero-title').innerHTML = t('b3Title');
+        s3.querySelector('.hero-sub').textContent = t('b3Sub');
+        s3.querySelector('.hero-cta').textContent = t('b3Cta');
+      }
+
+      // Desktop side cards
+      const side2 = document.querySelector('.hero-side-cards .hero-slide-2');
+      if (side2) {
+        side2.querySelector('.hero-badge').textContent = t('b2Badge');
+        side2.querySelector('.hero-title').innerHTML = t('b2Title');
+        side2.querySelector('.hero-sub').textContent = t('b2SubShort');
+      }
+      const side3 = document.querySelector('.hero-side-cards .hero-slide-3');
+      if (side3) {
+        side3.querySelector('.hero-badge').textContent = t('b3Badge');
+        side3.querySelector('.hero-title').textContent = t('b3TitleShort');
+        side3.querySelector('.hero-sub').textContent = t('b3Sub');
+      }
+
+      // Home section headers
+      const popTitle = document.querySelector('#section-popular .section-title-btn span');
+      if (popTitle) popTitle.textContent = t('popular');
+      const allTitle = document.querySelector('#section-all-games .section-title-btn span');
+      if (allTitle) allTitle.textContent = t('allGames');
+      const bonTitle = document.querySelector('#section-bonuses .section-title-btn span');
+      if (bonTitle) bonTitle.textContent = t('bonuses');
+      const bonAll = document.querySelector('#section-bonuses .btn-all-pill span');
+      if (bonAll) bonAll.textContent = t('all');
+
+      // Home bottom bonus card
+      const homeBonCard = document.querySelector('#section-bonuses .bonus-card');
+      if (homeBonCard) {
+        homeBonCard.querySelector('.hero-badge').textContent = t('b2Badge');
+        homeBonCard.querySelector('.hero-title').innerHTML = t('b2Title');
+        homeBonCard.querySelector('.hero-sub').textContent = t('b2Sub');
+      }
+
+      // Bonuses view
+      const bvH1 = document.querySelector('#view-bonuses h1');
+      if (bvH1) bvH1.textContent = t('bonuses');
+      const bvHome = document.querySelector('#view-bonuses .btn-all-pill');
+      if (bvHome) bvHome.textContent = t('navHome');
+      const bvCards = document.querySelectorAll('#view-bonuses .bonus-card');
+      if (bvCards.length >= 3) {
+        bvCards[0].querySelector('.hero-badge').textContent = t('b2Badge');
+        bvCards[0].querySelector('.hero-title').innerHTML = t('b2Title');
+        bvCards[0].querySelector('.hero-sub').textContent = t('b2Sub');
+        bvCards[0].dataset.bonus = t('bonusB2');
+
+        bvCards[1].querySelector('.hero-badge').textContent = t('b1Badge');
+        bvCards[1].querySelector('.hero-title').innerHTML = t('b1Title');
+        bvCards[1].querySelector('.hero-sub').textContent = t('b1SubShort');
+        bvCards[1].dataset.bonus = t('bonusB1');
+
+        bvCards[2].querySelector('.hero-badge').textContent = t('b3Badge');
+        bvCards[2].querySelector('.hero-title').textContent = t('b3TitleShort');
+        bvCards[2].querySelector('.hero-sub').textContent = t('b3Sub');
+        bvCards[2].dataset.bonus = t('bonusB3');
+      }
+
+      // Games view
+      const gvH1 = document.querySelector('#view-games h1');
+      if (gvH1) gvH1.textContent = t('navGames');
+      const gvHome = document.querySelector('#view-games .btn-all-pill');
+      if (gvHome) gvHome.textContent = t('navHome');
+      const filterMap = { all: 'filterAll', popular: 'filterPopular', new: 'filterNew', mini: 'filterMini' };
+      document.querySelectorAll('#gameFilters .filter-pill').forEach(p => {
+        if (filterMap[p.dataset.filter]) p.textContent = t(filterMap[p.dataset.filter]);
+      });
+
+      // Account view
+      const avH1 = document.querySelector('#view-account h1');
+      if (avH1) avH1.textContent = t('navAccount');
+      const avHome = document.querySelector('#view-account .btn-all-pill');
+      if (avHome) avHome.textContent = t('navHome');
+
+      // Auth modal labels
+      const emailLbl = document.querySelector('label[for="authEmail"]');
+      if (emailLbl) emailLbl.textContent = t('emailLabel');
+      const passLbl = document.querySelector('label[for="authPassword"]');
+      if (passLbl) passLbl.textContent = t('passwordLabel');
+      if (authModal.classList.contains('open')) openAuthModal(state.authMode);
+
+      // Footer
+      const fTexts = document.querySelectorAll('.footer .footer-text');
+      if (fTexts.length >= 2) {
+        fTexts[0].textContent = t('footerP1');
+        fTexts[1].textContent = t('footerP2');
+      }
+      const fCopy = document.querySelector('.footer-copyright div');
+      if (fCopy) fCopy.textContent = t('footerCopy');
+
+      // Re-render dynamic game labels & auth header
+      document.querySelectorAll('.players-label').forEach(el => {
+        el.textContent = t('playing');
+      });
+      renderAccountState();
+    }
+
+    // Override createGameCardMarkup & renderAccountState/openAuthModal to use t()
+    const _origCreateGameCard = createGameCardMarkup;
+    createGameCardMarkup = function(game) {
+      return `
+        <button type="button" class="game-item" data-game-id="${game.id}" aria-label="${game.players} ${t('playing')}">
+          <div class="game-card"></div>
+          <div class="players-row">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="players-count">${game.players}</span>
+            <span class="players-label">${t('playing')}</span>
+          </div>
+        </button>
+      `;
+    };
+
+    const _origOpenAuth = openAuthModal;
+    openAuthModal = function(mode) {
+      state.authMode = mode;
+      const isLogin = mode === 'login';
+      authModalTitle.textContent = isLogin ? t('login') : t('register');
+      authSubmitBtn.textContent = isLogin ? t('login') : t('createAcctBonus');
+      authSwitchText.innerHTML = isLogin
+        ? `${t('noAccount')} <button type="button" class="link-btn" id="switchAuthMode">${t('register')}</button>`
+        : `${t('haveAccount')} <button type="button" class="link-btn" id="switchAuthMode">${t('login')}</button>`;
+      document.getElementById('switchAuthMode').addEventListener('click', () => openAuthModal(isLogin ? 'register' : 'login'));
+      authModal.classList.add('open');
+    };
+
+    const _origRenderAccount = renderAccountState;
+    renderAccountState = function() {
+      const headerArea = document.getElementById('headerAuthArea');
+      const acctTitle = document.getElementById('accountTitle');
+      const acctSub = document.getElementById('accountSub');
+      const acctBtns = document.getElementById('accountBtns');
+
+      if (state.user) {
+        headerArea.innerHTML = `<button type="button" class="btn-header btn-login" id="headerProfileBtn">${state.user}</button>`;
+        document.getElementById('headerProfileBtn').addEventListener('click', () => navigateTo('account'));
+        acctTitle.textContent = state.user;
+        acctSub.textContent = t('acctLoggedInSub');
+        acctBtns.innerHTML = `<button type="button" class="btn-header btn-login" id="logoutBtn">${t('logout')}</button>`;
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+          state.user = null;
+          renderAccountState();
+          showToast(t('toastLogout'));
+        });
+      } else {
+        headerArea.innerHTML = `
+          <button type="button" class="btn-header btn-login" id="openLoginBtn">${t('login')}</button>
+          <button type="button" class="btn-header btn-register" id="openRegisterBtn">${t('register')}</button>
+        `;
+        document.getElementById('openLoginBtn').addEventListener('click', () => openAuthModal('login'));
+        document.getElementById('openRegisterBtn').addEventListener('click', () => openAuthModal('register'));
+        acctTitle.textContent = t('acctLoggedOut');
+        acctSub.textContent = t('acctLoggedOutSub');
+        acctBtns.innerHTML = `
+          <button type="button" class="btn-header btn-login" id="acctLoginBtn">${t('login')}</button>
+          <button type="button" class="btn-header btn-register" id="acctRegBtn">${t('register')}</button>
+        `;
+        document.getElementById('acctLoginBtn').addEventListener('click', () => openAuthModal('login'));
+        document.getElementById('acctRegBtn').addEventListener('click', () => openAuthModal('register'));
+      }
+    };
+
+    // Dropdown open/close + selection
+    const langToggleBtn = document.getElementById('langToggleBtn');
+    const langMenu = document.getElementById('langMenu');
+    langToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = langMenu.classList.toggle('open');
+      langToggleBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    document.addEventListener('click', (e) => {
+      const langOpt = e.target.closest('[data-lang]');
+      if (langOpt) {
+        applyLanguage(langOpt.dataset.lang);
+        langMenu.classList.remove('open');
+        langToggleBtn.setAttribute('aria-expanded', 'false');
+        return;
+      }
+      if (!e.target.closest('#langSwitcher')) {
+        langMenu.classList.remove('open');
+        langToggleBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Apply initial language
+    applyLanguage(state.lang);
   </script>
 </body>
 </html>
