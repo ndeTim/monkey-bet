@@ -819,9 +819,9 @@
     /* Brand Logo Image */
     .brand-logo-img {
       display: block;
-      height: 28px;
+      height: 36px;
       width: auto;
-      max-width: 170px;
+      max-width: 205px;
       object-fit: contain;
     }
 
@@ -856,8 +856,8 @@
       }
 
       .brand-logo-img {
-        height: 34px;
-        max-width: 210px;
+        height: 42px;
+        max-width: 250px;
       }
 
       .desktop-nav {
@@ -1182,10 +1182,9 @@
     }
 
     @media (max-width: 400px) {
-      .header { padding: 12px 10px; }
-      .brand-logo-img { height: 22px; max-width: 118px; }
-      .btn-header { font-size: 11.5px; padding: 8px 10px; border-radius: 8px; }
-      .lang-btn { font-size: 11px; padding: 7px 7px; border-radius: 8px; }
+      .header { padding: 12px 12px; }
+      .brand-logo-img { height: 30px; max-width: 172px; }
+      .btn-header { font-size: 12px; padding: 9px 12px; border-radius: 9px; }
     }
 
     @media (min-width: 900px) {
@@ -1217,24 +1216,9 @@
         <button type="button" class="desktop-nav-btn" data-nav="account">Аккаунт</button>
       </nav>
 
-      <div class="header-right">
-        <div class="lang-switcher" id="langSwitcher">
-          <button type="button" class="lang-btn" id="langToggleBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Язык">
-            <span id="currentLangCode">RU</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-          </button>
-          <div class="lang-menu" id="langMenu" role="listbox" aria-label="Выбор языка">
-            <button type="button" class="lang-option active" data-lang="ru"><span>Русский</span><span class="lang-code">RU</span></button>
-            <button type="button" class="lang-option" data-lang="uk"><span>Українська</span><span class="lang-code">UK</span></button>
-            <button type="button" class="lang-option" data-lang="en"><span>English</span><span class="lang-code">EN</span></button>
-            <button type="button" class="lang-option" data-lang="es"><span>Español</span><span class="lang-code">ES</span></button>
-            <button type="button" class="lang-option" data-lang="fr"><span>Français</span><span class="lang-code">FR</span></button>
-          </div>
-        </div>
-        <div class="header-actions" id="headerAuthArea">
+      <div class="header-actions" id="headerAuthArea">
           <button type="button" class="btn-header btn-login" id="openLoginBtn">Войти</button>
           <button type="button" class="btn-header btn-register" id="openRegisterBtn">Регистрация</button>
-        </div>
       </div>
     </header>
 
@@ -2420,26 +2404,11 @@
       }
     };
 
-    // Dropdown open/close + selection
-    const langToggleBtn = document.getElementById('langToggleBtn');
-    const langMenu = document.getElementById('langMenu');
-    langToggleBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const open = langMenu.classList.toggle('open');
-      langToggleBtn.setAttribute('aria-expanded', String(open));
-    });
-
+    // Language selection (in side menu drawer)
     document.addEventListener('click', (e) => {
       const langOpt = e.target.closest('[data-lang]');
       if (langOpt) {
-        applyLanguage(langOpt.dataset.lang);
-        langMenu.classList.remove('open');
-        langToggleBtn.setAttribute('aria-expanded', 'false');
-        return;
-      }
-      if (!e.target.closest('#langSwitcher')) {
-        langMenu.classList.remove('open');
-        langToggleBtn.setAttribute('aria-expanded', 'false');
+        applyLanguage(langOpt.dataset.lang, true);
       }
     });
 
