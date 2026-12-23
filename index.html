@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>MONKEY.BET — Главная</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -813,13 +815,243 @@
     }
 
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Brand Logo Image */
+    .brand-logo-img {
+      display: block;
+      height: 28px;
+      width: auto;
+      max-width: 170px;
+      object-fit: contain;
+    }
+
+    /* Hidden on mobile */
+    .desktop-nav { display: none; }
+    .hero-side-cards { display: none; }
+    .bonuses-grid { display: flex; flex-direction: column; gap: 14px; }
+
+    /* Responsive Desktop Layout */
+    @media (min-width: 900px) {
+      body {
+        background:
+          radial-gradient(ellipse 80% 40% at 50% 0%, rgba(120, 14, 22, 0.34) 0%, transparent 70%),
+          radial-gradient(ellipse 70% 35% at 85% 45%, rgba(95, 10, 18, 0.24) 0%, transparent 70%),
+          linear-gradient(180deg, #0c0304 0%, #120405 50%, #090203 100%);
+      }
+
+      .app-shell {
+        max-width: 1240px;
+        border-left: none;
+        border-right: none;
+        box-shadow: none;
+        background: transparent;
+        padding-bottom: 0;
+      }
+
+      .header {
+        padding: 16px 28px;
+        background: rgba(12, 3, 4, 0.85);
+        border-bottom: 1px solid rgba(158, 27, 34, 0.2);
+        border-radius: 0 0 18px 18px;
+      }
+
+      .brand-logo-img {
+        height: 34px;
+        max-width: 210px;
+      }
+
+      .desktop-nav {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-left: 32px;
+        margin-right: auto;
+      }
+
+      .desktop-nav-btn {
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text-secondary);
+        background: transparent;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        padding: 9px 16px;
+        cursor: pointer;
+        transition: all 0.16s ease;
+      }
+
+      .desktop-nav-btn:hover {
+        color: #ffffff;
+        background: rgba(185, 28, 37, 0.16);
+      }
+
+      .desktop-nav-btn.active {
+        color: #ffffff;
+        background: rgba(185, 28, 37, 0.26);
+        border-color: rgba(224, 32, 43, 0.45);
+      }
+
+      .btn-header {
+        font-size: 14px;
+        padding: 11px 20px;
+      }
+
+      .main-content {
+        padding: 24px 28px 48px;
+      }
+
+      .hero-wrapper {
+        display: grid;
+        grid-template-columns: minmax(0, 1.9fr) minmax(290px, 1fr);
+        gap: 16px;
+        align-items: stretch;
+        margin-bottom: 36px;
+      }
+
+      .hero-card {
+        aspect-ratio: auto;
+        min-height: 340px;
+        height: 100%;
+        border-radius: 22px;
+      }
+
+      .hero-slide {
+        padding: 36px 38px 56px;
+        justify-content: center;
+      }
+
+      .hero-badge {
+        font-size: 11px;
+        padding: 4px 11px;
+        margin-bottom: 10px;
+      }
+
+      .hero-title {
+        font-size: 40px;
+        max-width: 58%;
+      }
+
+      .hero-sub {
+        font-size: 15px;
+        margin: 10px 0 20px;
+        max-width: 54%;
+      }
+
+      .hero-cta {
+        font-size: 14px;
+        padding: 11px 22px;
+        border-radius: 11px;
+      }
+
+      .hero-dots-pill {
+        left: 38px;
+        bottom: 20px;
+        padding: 6px 12px;
+      }
+
+      .hero-side-cards {
+        display: grid;
+        grid-template-rows: 1fr 1fr;
+        gap: 14px;
+      }
+
+      .side-promo-card {
+        border-radius: 18px;
+        border: 1px solid var(--border-red);
+        padding: 20px 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        text-align: left;
+        background-color: #1b0608;
+        background-position: right center;
+        background-size: cover;
+        background-repeat: no-repeat;
+        cursor: pointer;
+        font-family: inherit;
+        transition: border-color 0.2s ease, transform 0.15s ease;
+      }
+
+      .side-promo-card:hover {
+        border-color: #e0202b;
+        transform: translateY(-2px);
+      }
+
+      .side-promo-card .hero-title {
+        font-size: 20px;
+        max-width: 68%;
+      }
+
+      .side-promo-card .hero-sub {
+        font-size: 12px;
+        margin: 4px 0 0;
+        max-width: 64%;
+      }
+
+      .section { margin-bottom: 36px; }
+      .section-title-btn { font-size: 22px; }
+
+      .game-item {
+        flex: 0 0 calc((100% - 60px) / 6);
+        min-width: 140px;
+      }
+
+      .cards-scroller { gap: 12px; }
+      .players-row { font-size: 12.5px; margin-top: 9px; }
+
+      .bonus-card {
+        aspect-ratio: auto;
+        min-height: 230px;
+        padding: 28px 34px;
+        justify-content: center;
+      }
+
+      .bonus-card .hero-title { font-size: 32px; }
+      .bonus-card .hero-sub { font-size: 14px; }
+
+      .bonuses-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+
+      .bonuses-grid .bonus-card {
+        min-height: 220px;
+        padding: 22px;
+      }
+
+      .bonuses-grid .bonus-card .hero-title { font-size: 22px; max-width: 72%; }
+      .bonuses-grid .bonus-card .hero-sub { font-size: 12.5px; max-width: 68%; }
+
+      .games-grid-view {
+        grid-template-columns: repeat(6, 1fr);
+        gap: 16px 12px;
+      }
+
+      .footer {
+        margin-top: 40px;
+        padding: 28px 0 12px;
+        border-top: 1px solid var(--border-subtle);
+      }
+
+      .footer-text {
+        max-width: 760px;
+        font-size: 12px;
+      }
+
+      .bottom-nav { display: none; }
+      .toast { bottom: 24px; }
+    }
   </style>
 </head>
 <body>
   <div class="app-shell">
     <header class="header">
       <button type="button" class="brand-logo" id="logoBtn" aria-label="MONKEY.BET Главная">
-        <span class="brand-wordmark">
+        <img src="logo.svg" alt="MONKEY.BET" class="brand-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />
+        <span class="brand-wordmark" style="display:none;">
           <svg class="brand-crown" viewBox="0 0 28 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <path d="M2 14L4 5L9.5 9.5L14 2L18.5 9.5L24 5L26 14H2Z" stroke="#e0202b" stroke-width="2" stroke-linejoin="round" fill="none"/>
             <circle cx="4" cy="4.5" r="1.4" fill="#e0202b"/>
@@ -829,6 +1061,13 @@
           <span class="brand-monkey">MONKEY</span><span class="brand-dot-bet">.BET</span>
         </span>
       </button>
+
+      <nav class="desktop-nav" aria-label="Десктопная навигация">
+        <button type="button" class="desktop-nav-btn active" data-nav="home">Главная</button>
+        <button type="button" class="desktop-nav-btn" data-nav="bonuses">Бонусы</button>
+        <button type="button" class="desktop-nav-btn" data-nav="games">Игры</button>
+        <button type="button" class="desktop-nav-btn" data-nav="account">Аккаунт</button>
+      </nav>
 
       <div class="header-actions" id="headerAuthArea">
         <button type="button" class="btn-header btn-login" id="openLoginBtn">Войти</button>
@@ -872,6 +1111,19 @@
               <button type="button" class="hero-dot" data-index="1" aria-label="Слайд 2"></button>
               <button type="button" class="hero-dot" data-index="2" aria-label="Слайд 3"></button>
             </div>
+          </div>
+
+          <div class="hero-side-cards" aria-label="Быстрые акции">
+            <button type="button" class="side-promo-card hero-slide-2" data-action="register">
+              <span class="hero-badge">За регистрацию</span>
+              <span class="hero-title">Приветственный<br>бонус</span>
+              <span class="hero-sub">Крупный бонус и фриспины</span>
+            </button>
+            <button type="button" class="side-promo-card hero-slide-3" data-action="bonuses">
+              <span class="hero-badge">Для друзей</span>
+              <span class="hero-title">Пригласи друга</span>
+              <span class="hero-sub">Бонус на баланс + скин</span>
+            </button>
           </div>
         </div>
 
@@ -942,7 +1194,7 @@
           <h1 style="font-size:20px;font-weight:700;">Бонусы</h1>
           <button type="button" class="btn-all-pill" data-nav="home">Главная</button>
         </div>
-        <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="bonuses-grid">
           <div class="bonus-card hero-slide hero-slide-2" style="min-height:175px;" role="button" tabindex="0" data-bonus="Приветственный бонус за регистрацию">
             <span class="hero-badge">За регистрацию</span>
             <span class="hero-title">Приветственный<br>бонус</span>
@@ -1249,6 +1501,9 @@
         panel.classList.toggle('active', panel.id === `view-${view}`);
       });
       document.querySelectorAll('.bottom-nav .nav-item[data-nav]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nav === view);
+      });
+      document.querySelectorAll('.desktop-nav .desktop-nav-btn[data-nav]').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.nav === view);
       });
       document.querySelectorAll('.drawer-link[data-nav]').forEach(btn => {
